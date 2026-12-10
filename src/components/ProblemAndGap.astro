@@ -1,0 +1,214 @@
+---
+import { siteContent } from '../config/siteContent';
+
+const { problemAndGap } = siteContent;
+const { comparisonTable } = problemAndGap.marketGap;
+---
+
+<section id="problem-gap" class="band-light">
+  <div class="container">
+    <p class="eyebrow">{problemAndGap.eyebrow}</p>
+    <h2 class="section-heading">{problemAndGap.heading}</h2>
+    <p class="section-intro">{problemAndGap.intro}</p>
+
+    <div class="problem-strip" role="list">
+      {
+        problemAndGap.problems.map((problem) => (
+          <article class="problem-cell" role="listitem">
+            <span class="problem-code">{problem.code}</span>
+            <h3 class="problem-title">{problem.title}</h3>
+            <p class="problem-detail">{problem.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="gap-panel">
+      <div class="gap-header">
+        <h3 class="gap-heading">{problemAndGap.marketGap.heading}</h3>
+        <p class="gap-summary">{problemAndGap.marketGap.summary}</p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="gap-table">
+          <thead>
+            <tr>
+              <th scope="col" class="dim-col">Dimension</th>
+              {
+                comparisonTable.columns.map((col) => (
+                  <th scope="col" class:list={[{ 'col-swarm': col.highlighted }]}>
+                    <span class="th-title">{col.label}</span>
+                    <span class="th-sub">{col.sub}</span>
+                  </th>
+                ))
+              }
+            </tr>
+          </thead>
+          <tbody>
+            {
+              comparisonTable.rows.map((row) => (
+                <tr>
+                  <th scope="row" class="dim-cell">{row.dimension}</th>
+                  <td class="col-swarm">{row.swarm}</td>
+                  <td>{row.hardware}</td>
+                  <td>{row.integrators}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .problem-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border-light-strong);
+  }
+
+  .problem-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border-light-strong);
+  }
+
+  .problem-code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--burnt-orange);
+  }
+
+  .problem-title {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--carbon-black);
+  }
+
+  .problem-detail {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--text-on-light-muted);
+  }
+
+  .gap-panel {
+    background-color: var(--carbon-black);
+    color: var(--titanium-white);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+    border: 1px solid var(--border-dark-strong);
+  }
+
+  .gap-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .gap-heading {
+    margin: 0 0 0.45rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--titanium-white);
+  }
+
+  .gap-summary {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--text-on-dark-muted);
+    max-width: 68ch;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-dark-strong);
+  }
+
+  .gap-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    text-align: left;
+    background-color: #16181d;
+    font-size: 0.92rem;
+  }
+
+  .gap-table th,
+  .gap-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border-dark);
+    vertical-align: top;
+  }
+
+  .gap-table thead th {
+    background-color: #1d2128;
+    border-bottom: 1px solid var(--border-dark-strong);
+  }
+
+  .th-title {
+    display: block;
+    font-weight: 700;
+    color: var(--titanium-white);
+  }
+
+  .th-sub {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-on-dark-muted);
+  }
+
+  .dim-col,
+  .dim-cell {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-on-dark-muted);
+    width: 18%;
+  }
+
+  .gap-table td {
+    color: var(--text-on-dark-muted);
+  }
+
+  .gap-table th.col-swarm {
+    background-color: #291c11;
+    border-top: 2px solid var(--motion-orange);
+    border-left: 1px solid rgba(255, 121, 0, 0.45);
+    border-right: 1px solid rgba(255, 121, 0, 0.45);
+  }
+
+  .gap-table th.col-swarm .th-title {
+    color: var(--amber-orange);
+  }
+
+  .gap-table td.col-swarm {
+    background-color: #211811;
+    color: var(--titanium-white);
+    font-weight: 600;
+    border-left: 1px solid rgba(255, 121, 0, 0.45);
+    border-right: 1px solid rgba(255, 121, 0, 0.45);
+  }
+
+  .gap-table tbody tr:last-child th,
+  .gap-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  @media (max-width: 900px) {
+    .problem-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

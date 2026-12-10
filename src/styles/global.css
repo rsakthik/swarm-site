@@ -1,0 +1,266 @@
+/* ==========================================================================
+   SW.ARM Investor Website — Industrial Design System
+   Colors strictly follow C:\Projects\git\swarm\branding\brand-tokens.json
+   ========================================================================== */
+
+:root {
+  /* Official proposed brand tokens */
+  --motion-orange: #ff7900;
+  --amber-orange: #ffaa40;
+  --burnt-orange: #c94c00;
+  --carbon-black: #101010;
+  --graphite: #30343b;
+  --titanium-white: #f8f9fa;
+
+  /* Structural surface & border derivations */
+  --surface-dark: var(--carbon-black);
+  --surface-dark-elevated: #17191d;
+  --surface-graphite: var(--graphite);
+  --surface-light: var(--titanium-white);
+  --surface-light-muted: #eef0f3;
+  --border-dark: rgba(248, 249, 250, 0.14);
+  --border-dark-strong: rgba(248, 249, 250, 0.26);
+  --border-light: rgba(16, 16, 16, 0.12);
+  --border-light-strong: rgba(16, 16, 16, 0.24);
+  --text-on-dark-muted: #c4c8cf;
+  --text-on-light-muted: #454a54;
+
+  /* Typography */
+  --font-sans: "Sora", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1180px;
+  --section-pad-y: clamp(4.25rem, 7vw, 6.75rem);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --header-height: 74px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  background-color: var(--carbon-black);
+  color: var(--titanium-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--titanium-white);
+  background-color: var(--carbon-black);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber-orange);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: var(--motion-orange);
+  color: var(--carbon-black);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--container-max));
+  margin-inline: auto;
+}
+
+/* Band alternations: clean industrial rhythm */
+.band-dark {
+  background-color: var(--surface-dark);
+  color: var(--titanium-white);
+  padding-block: var(--section-pad-y);
+  border-top: 1px solid var(--border-dark);
+}
+
+.band-graphite {
+  background-color: var(--surface-dark-elevated);
+  color: var(--titanium-white);
+  padding-block: var(--section-pad-y);
+  border-top: 1px solid var(--border-dark);
+}
+
+.band-light {
+  background-color: var(--surface-light);
+  color: var(--carbon-black);
+  padding-block: var(--section-pad-y);
+  border-top: 1px solid var(--border-light);
+}
+
+.band-light :focus-visible {
+  outline-color: var(--burnt-orange);
+}
+
+/* Section Typography */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-orange);
+}
+
+.band-light .eyebrow {
+  color: var(--burnt-orange);
+}
+
+.section-heading {
+  margin: 0 0 1.15rem;
+  font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: 24ch;
+}
+
+.section-intro {
+  margin: 0 0 2.5rem;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--text-on-dark-muted);
+  max-width: 66ch;
+}
+
+.band-light .section-intro {
+  color: var(--text-on-light-muted);
+}
+
+/* Buttons — accessible high-contrast Carbon Black on Motion Orange */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.7rem 1.35rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.btn-primary {
+  background-color: var(--motion-orange);
+  color: var(--carbon-black);
+  border-color: var(--motion-orange);
+}
+
+.btn-primary:hover {
+  background-color: var(--amber-orange);
+  border-color: var(--amber-orange);
+}
+
+.btn-secondary-dark {
+  background-color: transparent;
+  color: var(--titanium-white);
+  border-color: var(--border-dark-strong);
+}
+
+.btn-secondary-dark:hover {
+  border-color: var(--amber-orange);
+  color: var(--amber-orange);
+}
+
+.btn-secondary-light {
+  background-color: transparent;
+  color: var(--carbon-black);
+  border-color: var(--border-light-strong);
+}
+
+.btn-secondary-light:hover {
+  border-color: var(--burnt-orange);
+  color: var(--burnt-orange);
+}
+
+/* Utility badges — always high contrast */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pill-orange {
+  background-color: var(--motion-orange);
+  color: var(--carbon-black);
+}
+
+.pill-graphite {
+  background-color: var(--graphite);
+  color: var(--amber-orange);
+  border: 1px solid rgba(255, 170, 64, 0.32);
+}
+
+.pill-light {
+  background-color: var(--surface-light-muted);
+  color: var(--carbon-black);
+  border: 1px solid var(--border-light-strong);
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 1.75rem, var(--container-max));
+  }
+}

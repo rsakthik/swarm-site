@@ -1,0 +1,93 @@
+---
+import { siteContent } from '../config/siteContent';
+
+const { marketValue } = siteContent;
+---
+
+<section id="market-value" class="band-dark">
+  <div class="container">
+    <p class="eyebrow">{marketValue.eyebrow}</p>
+    <h2 class="section-heading">{marketValue.heading}</h2>
+    <p class="section-intro">{marketValue.intro}</p>
+
+    <div class="benchmarks-grid">
+      {
+        marketValue.benchmarks.map((item) => (
+          <article class="benchmark-card">
+            <div class="benchmark-value">{item.value}</div>
+            <h3 class="benchmark-label">{item.label}</h3>
+            <p class="benchmark-proj">{item.projection}</p>
+            <p class="benchmark-source">Source: {item.source}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="beachhead-note">{marketValue.beachheadNote}</p>
+  </div>
+</section>
+
+<style>
+  .benchmarks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .benchmark-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.45rem;
+    border-radius: var(--radius-md);
+    background-color: #16181d;
+    border: 1px solid var(--border-dark-strong);
+    border-top: 3px solid var(--motion-orange);
+  }
+
+  .benchmark-value {
+    font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--amber-orange);
+    margin-bottom: 0.35rem;
+  }
+
+  .benchmark-label {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--titanium-white);
+  }
+
+  .benchmark-proj {
+    margin: 0 0 0.9rem;
+    font-size: 0.9rem;
+    color: var(--text-on-dark-muted);
+    line-height: 1.5;
+  }
+
+  .benchmark-source {
+    margin: auto 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-on-dark-muted);
+    opacity: 0.85;
+  }
+
+  .beachhead-note {
+    margin: 0;
+    padding: 0.95rem 1.2rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--graphite);
+    border-left: 3px solid var(--amber-orange);
+    font-size: 0.93rem;
+    color: var(--titanium-white);
+  }
+
+  @media (max-width: 900px) {
+    .benchmarks-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,1514 @@
+---
+import { siteContent } from '../config/siteContent';
+
+const { workflow } = siteContent;
+const phase1Steps = workflow.steps.filter((s) => s.workflowPhase === 1);
+const phase2Steps = workflow.steps.filter((s) => s.workflowPhase === 2);
+---
+
+<section id="workflow" class="band-light">
+  <div class="container">
+    <div class="workflow-top">
+      <div>
+        <p class="eyebrow">{workflow.eyebrow}</p>
+        <h2 class="section-heading">{workflow.heading}</h2>
+      </div>
+      <div class="workflow-badge-wrap">
+        <span class="pill pill-orange">{workflow.badgeText}</span>
+      </div>
+    </div>
+
+    <div class="phase-summary-grid">
+      {
+        workflow.phaseSummaries.map((phase) => (
+          <article class:list={['phase-summary-card', { 'is-phase-one': phase.highlighted }]}>
+            <div class="phase-card-head">
+              <span class:list={['pill', phase.highlighted ? 'pill-orange' : 'pill-light']}>
+                {phase.phaseBadge}
+              </span>
+              <h3 class="phase-card-title">{phase.title}</h3>
+              <p class="phase-card-sub">{phase.subtitle}</p>
+            </div>
+            <ul class="phase-bullets">
+              {phase.bullets.map((b) => (
+                <li>
+                  <strong>{b.label}:</strong> {b.detail}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="boundary-line">{workflow.boundaryNote}</p>
+
+    <div class="prompt-bar">
+      <div class="prompt-mode-switch" role="group" aria-label="Illustrative scenario selection">
+        <button type="button" class="mode-btn is-active" data-mode="valid" aria-pressed="true">
+          Valid job: Soap + Bottle
+        </button>
+        <button type="button" class="mode-btn" data-mode="rejected" aria-pressed="false">
+          Boundary test: + Loose Thank-You Card
+        </button>
+        <button type="button" class="mode-btn" data-mode="policy-rejected" aria-pressed="false">
+          Policy test: Restricted Task
+        </button>
+      </div>
+      <p class="prompt-quote" id="workflow-prompt-text">{workflow.examplePrompt}</p>
+    </div>
+
+    <div class="workflow-shell" data-workflow-root>
+      <div class="steps-column">
+        <div class="steps-controls">
+          <div class="controls-left">
+            <button type="button" class="ctrl-btn" id="wf-prev">Previous</button>
+            <button type="button" class="ctrl-btn ctrl-btn-accent" id="wf-next">Next step</button>
+            <button type="button" class="ctrl-btn" id="wf-play" aria-pressed="false">Auto-step</button>
+          </div>
+          <span class="step-counter" id="wf-counter">Step 1 of {workflow.steps.length}</span>
+        </div>
+
+        <div class="phase-group">
+          <p class="phase-group-label">Phase 1 · Pre-Hardware Software &amp; Virtual Fit</p>
+          <ol class="step-list">
+            {
+              phase1Steps.map((s) => (
+                <li>
+                  <button
+                    type="button"
+                    class:list={['step-item', { 'is-active': s.step === 1 }]}
+                    data-step-index={s.step - 1}
+                    aria-current={s.step === 1 ? 'step' : undefined}
+                  >
+                    <span class="step-idx">{String(s.step).padStart(2, '0')}</span>
+                    <span class="step-body">
+                      <span class="step-phase">{s.phase}</span>
+                      <span class="step-name">{s.title}</span>
+                    </span>
+                  </button>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <div class="phase-group">
+          <p class="phase-group-label">Phase 2 · Connected Bench Hardware &amp; Vision</p>
+          <ol class="step-list" start={5}>
+            {
+              phase2Steps.map((s) => (
+                <li>
+                  <button
+                    type="button"
+                    class="step-item"
+                    data-step-index={s.step - 1}
+                  >
+                    <span class="step-idx">{String(s.step).padStart(2, '0')}</span>
+                    <span class="step-body">
+                      <span class="step-phase">{s.phase}</span>
+                      <span class="step-name">{s.title}</span>
+                    </span>
+                  </button>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+
+      <div class="inspector-column">
+        <div class="inspector-card">
+          <div class="inspector-header">
+            <span class="inspector-phase" id="wf-phase-pill">Phase 1 · Step 01 · Intake</span>
+            <span class="inspector-status" id="wf-status-label">{workflow.steps[0].checkLabel}</span>
+          </div>
+
+          <!-- Consistent Top Annotation Strip (never overlaps schematic) -->
+          <div class="diagram-banner" id="wf-diagram-banner" aria-live="polite">
+            <span class="banner-tag" id="wf-banner-tag">PHASE 1 · STEP 01 · GUIDED JOB INTAKE</span>
+            <div class="banner-chips" id="wf-banner-chips">
+              <span class="chip chip-neutral">NO HARDWARE REQUIRED</span>
+              <span class="chip chip-accent">CHAT -> STRUCTURED SPECS</span>
+            </div>
+          </div>
+
+          <!-- Consistent Dark Gridded Canvas: Software Screens (Steps 1-3) -> Virtual Fit (Step 4) -> Connected Workcell (Steps 5-8) -->
+          <svg
+            viewBox="0 0 640 340"
+            class="cell-diagram"
+            role="img"
+            aria-label="Illustrative diagram of the SW.ARM two-phase workflow"
+          >
+            <defs>
+              <pattern id="wf-grid-minor" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(248,249,250,0.05)" stroke-width="1" />
+              </pattern>
+              <linearGradient id="wf-cone-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF7900" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#FF7900" stop-opacity="0.03" />
+              </linearGradient>
+            </defs>
+
+            <rect x="0" y="0" width="640" height="340" fill="#14161A" />
+            <rect x="0" y="0" width="640" height="340" fill="url(#wf-grid-minor)" />
+
+            <!-- ==================== SCREEN 1: GUIDED CHAT INTAKE (Step 1) ==================== -->
+            <g id="wf-screen-intake" opacity="1">
+              <!-- Left Card: Conversational Prompt -->
+              <rect x="36" y="42" width="252" height="248" rx="8" fill="#1A1D23" stroke="rgba(248,249,250,0.22)" stroke-width="1.4" />
+              <text x="54" y="68" fill="#FFAA40" font-family="monospace" font-size="10.5" font-weight="700">
+                CONVERSATIONAL JOB INTAKE
+              </text>
+              <rect x="52" y="84" width="220" height="72" rx="6" fill="#232730" stroke="#FF7900" stroke-width="1.2" />
+              <text id="wf-intake-q1" x="64" y="106" fill="#F8F9FA" font-family="sans-serif" font-size="12" font-weight="600">
+                “Put 1 wrapped soap and
+              </text>
+              <text id="wf-intake-q2" x="64" y="124" fill="#F8F9FA" font-family="sans-serif" font-size="12" font-weight="600">
+                1 sealed bottle in an open box
+              </text>
+              <text id="wf-intake-q3" x="64" y="142" fill="#F8F9FA" font-family="sans-serif" font-size="12" font-weight="600">
+                on my 36×24 in packing table.”
+              </text>
+              <rect x="52" y="174" width="220" height="96" rx="6" fill="#14161A" stroke="rgba(248,249,250,0.14)" />
+              <text x="64" y="196" fill="#FFAA40" font-family="monospace" font-size="10" font-weight="700">
+                GUIDED CLARIFYING PROMPTS
+              </text>
+              <text id="wf-intake-p1" x="64" y="218" fill="#C4C8CF" font-family="monospace" font-size="10.5">
+                • Packaging: Rigid wrap / cap?
+              </text>
+              <text id="wf-intake-p2" x="64" y="238" fill="#C4C8CF" font-family="monospace" font-size="10.5">
+                • Weights: 120g + 240g?
+              </text>
+              <text id="wf-intake-p3" x="64" y="258" fill="#C4C8CF" font-family="monospace" font-size="10.5">
+                • Box state: Open top flaps?
+              </text>
+
+              <!-- Arrow -->
+              <line x1="296" y1="166" x2="342" y2="166" stroke="#FF7900" stroke-width="2.5" stroke-dasharray="5 4" />
+              <polygon points="348,166 336,159 336,173" fill="#FF7900" />
+
+              <!-- Right Card: Extracted Structured Spec -->
+              <rect x="354" y="42" width="250" height="248" rx="8" fill="#1A1D23" stroke="#FF7900" stroke-width="1.6" />
+              <text x="372" y="68" fill="#FFAA40" font-family="monospace" font-size="10.5" font-weight="700">
+                STRUCTURED JOB SPEC
+              </text>
+              <rect x="370" y="84" width="218" height="42" rx="4" fill="#232730" />
+              <text id="wf-intake-i1-label" x="382" y="102" fill="#FFAA40" font-family="monospace" font-size="9.5">ITEM 01</text>
+              <text id="wf-intake-i1-val" x="382" y="118" fill="#F8F9FA" font-family="monospace" font-size="11" font-weight="700">Wrapped Soap · 120g</text>
+
+              <rect x="370" y="136" width="218" height="42" rx="4" fill="#232730" />
+              <text id="wf-intake-i2-label" x="382" y="154" fill="#FFAA40" font-family="monospace" font-size="9.5">ITEM 02</text>
+              <text id="wf-intake-i2-val" x="382" y="170" fill="#F8F9FA" font-family="monospace" font-size="11" font-weight="700">Sealed Bottle · 240g</text>
+
+              <rect x="370" y="188" width="218" height="42" rx="4" fill="#232730" />
+              <text id="wf-intake-i3-label" x="382" y="206" fill="#FFAA40" font-family="monospace" font-size="9.5">TARGET CONTAINER</text>
+              <text id="wf-intake-i3-val" x="382" y="222" fill="#F8F9FA" font-family="monospace" font-size="11" font-weight="700">Open Box · Top Entry</text>
+
+              <rect x="370" y="242" width="218" height="32" rx="4" fill="#2A1D12" stroke="#FF7900" />
+              <text x="382" y="262" fill="#FFAA40" font-family="monospace" font-size="10" font-weight="700">
+                NO ROBOT HARDWARE NEEDED YET
+              </text>
+            </g>
+
+            <!-- ==================== SCREEN 2: SOFTWARE SKILL & RESPONSIBLE AI POLICY (Step 2 / Rejected / Policy Rejected) ==================== -->
+            <g id="wf-screen-policy" opacity="0">
+              <rect x="32" y="24" width="576" height="292" rx="8" fill="#1A1D23" stroke="rgba(248,249,250,0.22)" stroke-width="1.4" />
+              <text x="52" y="50" fill="#FFAA40" font-family="monospace" font-size="10.5" font-weight="700">
+                PRE-HARDWARE SKILL &amp; RESPONSIBLE AI POLICY CHECKPOINTS
+              </text>
+
+              <!-- Row 1: Item Skill Compatibility -->
+              <g id="wf-policy-r1-valid" opacity="1">
+                <rect x="50" y="64" width="540" height="48" rx="5" fill="#22262E" stroke="rgba(248,249,250,0.14)" />
+                <text x="66" y="84" fill="#F8F9FA" font-family="monospace" font-size="11.5" font-weight="700">
+                  01 · ITEM SKILL COMPATIBILITY (SOAP &amp; BOTTLE)
+                </text>
+                <text x="66" y="101" fill="#C4C8CF" font-family="monospace" font-size="9.5">
+                  Rigid uniform packaging · Validated grasp classes
+                </text>
+                <rect x="444" y="73" width="132" height="28" rx="4" fill="#14532D" stroke="#22C55E" stroke-width="1.4" />
+                <text x="466" y="91" fill="#F0FDF4" font-family="monospace" font-size="10" font-weight="700">
+                  SUPPORTED
+                </text>
+              </g>
+              <g id="wf-policy-r1-illegal" opacity="0">
+                <rect x="50" y="64" width="540" height="48" rx="5" fill="#2B1A10" stroke="#FF7900" stroke-width="1.5" />
+                <text x="66" y="84" fill="#FFAA40" font-family="monospace" font-size="11.5" font-weight="700">
+                  01 · REQUESTED DOMAIN (RESTRICTED ASSEMBLY)
+                </text>
+                <text x="66" y="101" fill="#F8F9FA" font-family="monospace" font-size="9.5">
+                  Firearm / weapon components flagged immediately
+                </text>
+                <rect x="444" y="73" width="132" height="28" rx="4" fill="#C94C00" stroke="#FFAA40" stroke-width="1.4" />
+                <text x="464" y="91" fill="#F8F9FA" font-family="monospace" font-size="10" font-weight="700">
+                  PROHIBITED
+                </text>
+              </g>
+
+              <!-- Row 2: Responsible AI & Acceptable-Use Gate -->
+              <g id="wf-policy-r2-valid" opacity="1">
+                <rect x="50" y="120" width="540" height="48" rx="5" fill="#22262E" stroke="rgba(248,249,250,0.14)" />
+                <text x="66" y="140" fill="#F8F9FA" font-family="monospace" font-size="11.5" font-weight="700">
+                  02 · RESPONSIBLE AI &amp; ACCEPTABLE USE
+                </text>
+                <text x="66" y="157" fill="#C4C8CF" font-family="monospace" font-size="9.5">
+                  Screens weapons, hazardous, and illegal tasks
+                </text>
+                <rect x="444" y="129" width="132" height="28" rx="4" fill="#14532D" stroke="#22C55E" stroke-width="1.4" />
+                <text x="466" y="147" fill="#F0FDF4" font-family="monospace" font-size="10" font-weight="700">
+                  COMPLIANT
+                </text>
+              </g>
+              <g id="wf-policy-r2-illegal" opacity="0">
+                <rect x="50" y="120" width="540" height="48" rx="5" fill="#2B1A10" stroke="#FF7900" stroke-width="1.8" />
+                <text x="66" y="140" fill="#FFAA40" font-family="monospace" font-size="11.5" font-weight="700">
+                  02 · RESPONSIBLE AI &amp; ACCEPTABLE USE
+                </text>
+                <text x="66" y="157" fill="#F8F9FA" font-family="monospace" font-size="9.5">
+                  Violates prohibited-assembly safety policy
+                </text>
+                <rect x="444" y="129" width="132" height="28" rx="4" fill="#C94C00" stroke="#FFAA40" stroke-width="1.4" />
+                <text x="476" y="147" fill="#F8F9FA" font-family="monospace" font-size="10" font-weight="700">
+                  BLOCKED
+                </text>
+              </g>
+
+              <!-- Row 3: Workspace / Safeguards / Loose Card -->
+              <g id="wf-policy-row-valid" opacity="1">
+                <rect x="50" y="176" width="540" height="48" rx="5" fill="#22262E" stroke="rgba(248,249,250,0.14)" />
+                <text x="66" y="196" fill="#F8F9FA" font-family="monospace" font-size="11.5" font-weight="700">
+                  03 · WORKSPACE &amp; SAFEGUARD PREREQUISITES
+                </text>
+                <text x="66" y="213" fill="#C4C8CF" font-family="monospace" font-size="9.5">
+                  Open-top box · Requires bench e-stop interlocks
+                </text>
+                <rect x="444" y="185" width="132" height="28" rx="4" fill="#14532D" stroke="#22C55E" stroke-width="1.4" />
+                <text x="466" y="203" fill="#F0FDF4" font-family="monospace" font-size="10" font-weight="700">
+                  POLICY PASS
+                </text>
+              </g>
+              <g id="wf-policy-row-rejected" opacity="0">
+                <rect x="50" y="176" width="540" height="48" rx="5" fill="#2B1A10" stroke="#FF7900" stroke-width="1.8" />
+                <text x="66" y="196" fill="#FFAA40" font-family="monospace" font-size="11.5" font-weight="700">
+                  03 · LOOSE THANK-YOU CARD (THIN SHEET)
+                </text>
+                <text x="66" y="213" fill="#F8F9FA" font-family="monospace" font-size="9.5">
+                  Unvalidated skill · Stopped before hardware spend
+                </text>
+                <rect x="444" y="185" width="132" height="28" rx="4" fill="#C94C00" stroke="#FFAA40" stroke-width="1.4" />
+                <text x="470" y="203" fill="#F8F9FA" font-family="monospace" font-size="10" font-weight="700">
+                  EXCLUDED
+                </text>
+              </g>
+
+              <!-- Row 4: Deterministic Instruction Gate -->
+              <g id="wf-policy-r4-valid" opacity="1">
+                <rect x="50" y="232" width="540" height="48" rx="5" fill="#22262E" stroke="rgba(248,249,250,0.14)" />
+                <text x="66" y="252" fill="#F8F9FA" font-family="monospace" font-size="11.5" font-weight="700">
+                  04 · DETERMINISTIC INSTRUCTION GATE
+                </text>
+                <text x="66" y="269" fill="#C4C8CF" font-family="monospace" font-size="9.5">
+                  Typed job specs only — never raw AI motor output
+                </text>
+                <rect x="444" y="241" width="132" height="28" rx="4" fill="#14532D" stroke="#22C55E" stroke-width="1.4" />
+                <text x="468" y="259" fill="#F0FDF4" font-family="monospace" font-size="10" font-weight="700">
+                  GATE PASS
+                </text>
+              </g>
+              <g id="wf-policy-r4-halted" opacity="0">
+                <rect x="50" y="232" width="540" height="48" rx="5" fill="#2B1A10" stroke="#FF7900" stroke-width="1.4" />
+                <text x="66" y="252" fill="#FFAA40" font-family="monospace" font-size="11.5" font-weight="700">
+                  04 · DETERMINISTIC INSTRUCTION GATE
+                </text>
+                <text x="66" y="269" fill="#F8F9FA" font-family="monospace" font-size="9.5">
+                  Compilation halted — zero instructions generated
+                </text>
+                <rect x="444" y="241" width="132" height="28" rx="4" fill="#C94C00" stroke="#FFAA40" stroke-width="1.4" />
+                <text x="478" y="259" fill="#F8F9FA" font-family="monospace" font-size="10" font-weight="700">
+                  HALTED
+                </text>
+              </g>
+
+              <text x="52" y="302" fill="#C4C8CF" font-family="monospace" font-size="9.5">
+                BEST-EFFORT SOFTWARE SCREEN · NO HARDWARE REQUIRED TO VALIDATE
+              </text>
+            </g>
+
+            <!-- ==================== SCREEN 3: BRAND-INDEPENDENT INSTRUCTION FLOW (Step 3) ==================== -->
+            <g id="wf-screen-plan" opacity="0">
+              <rect x="36" y="34" width="568" height="272" rx="8" fill="#1A1D23" stroke="rgba(248,249,250,0.22)" stroke-width="1.4" />
+              <text x="56" y="62" fill="#FFAA40" font-family="monospace" font-size="11" font-weight="700">
+                COMPILED EXECUTION INSTRUCTIONS (HARDWARE-AGNOSTIC LOGIC)
+              </text>
+
+              <!-- 4 Logical Nodes -->
+              <rect x="56" y="92" width="118" height="92" rx="6" fill="#232730" stroke="#FF7900" stroke-width="1.6" />
+              <circle cx="76" cy="112" r="10" fill="#FF7900" />
+              <text x="72.5" y="116" fill="#101010" font-family="monospace" font-size="11" font-weight="700">1</text>
+              <text x="68" y="142" fill="#F8F9FA" font-family="monospace" font-size="11" font-weight="700">LOCATE</text>
+              <text x="68" y="159" fill="#FFAA40" font-family="monospace" font-size="10">Wrapped Soap</text>
+
+              <line x1="176" y1="138" x2="196" y2="138" stroke="#FFAA40" stroke-width="2" />
+              <polygon points="200,138 192,133 192,143" fill="#FFAA40" />
+
+              <rect x="202" y="92" width="118" height="92" rx="6" fill="#232730" stroke="#FFAA40" stroke-width="1.4" />
+              <circle cx="222" cy="112" r="10" fill="#FFAA40" />
+              <text x="218.5" y="116" fill="#101010" font-family="monospace" font-size="11" font-weight="700">2</text>
+              <text x="214" y="142" fill="#F8F9FA" font-family="monospace" font-size="11" font-weight="700">PLACE Z1</text>
+              <text x="214" y="159" fill="#C4C8CF" font-family="monospace" font-size="10">Box Left Zone</text>
+
+              <line x1="322" y1="138" x2="342" y2="138" stroke="#FFAA40" stroke-width="2" />
+              <polygon points="346,138 338,133 338,143" fill="#FFAA40" />
+
+              <rect x="348" y="92" width="118" height="92" rx="6" fill="#232730" stroke="#FF7900" stroke-width="1.6" />
+              <circle cx="368" cy="112" r="10" fill="#FF7900" />
+              <text x="364.5" y="116" fill="#101010" font-family="monospace" font-size="11" font-weight="700">3</text>
+              <text x="360" y="142" fill="#F8F9FA" font-family="monospace" font-size="11" font-weight="700">LOCATE</text>
+              <text x="360" y="159" fill="#FFAA40" font-family="monospace" font-size="10">Sealed Bottle</text>
+
+              <line x1="468" y1="138" x2="488" y2="138" stroke="#FFAA40" stroke-width="2" />
+              <polygon points="492,138 484,133 484,143" fill="#FFAA40" />
+
+              <rect x="494" y="92" width="94" height="92" rx="6" fill="#232730" stroke="#22C55E" stroke-width="1.4" />
+              <circle cx="514" cy="112" r="10" fill="#22C55E" />
+              <text x="510.5" y="116" fill="#101010" font-family="monospace" font-size="11" font-weight="700">4</text>
+              <text x="504" y="142" fill="#F8F9FA" font-family="monospace" font-size="11" font-weight="700">PLACE Z2</text>
+              <text x="504" y="159" fill="#C4C8CF" font-family="monospace" font-size="10">&amp; Verify</text>
+
+              <!-- Bottom Verification Strip -->
+              <rect x="56" y="210" width="532" height="68" rx="5" fill="#14161A" stroke="rgba(248,249,250,0.16)" />
+              <text x="74" y="236" fill="#22C55E" font-family="monospace" font-size="11" font-weight="700">
+                LOGIC FEASIBILITY: VALIDATED · ZERO DEADLOCKS · TIMEOUTS BOUNDED
+              </text>
+              <text x="74" y="258" fill="#C4C8CF" font-family="monospace" font-size="10">
+                Ready to match compatible hardware adapters in Step 04
+              </text>
+            </g>
+
+            <!-- ==================== SCREEN 4: WORKCELL SCHEMATIC (Step 4 Sim Fit & Steps 5-8 Live Bench) ==================== -->
+            <g id="wf-screen-cell" opacity="0">
+              <!-- Workspace Boundary -->
+              <rect
+                id="wf-boundary-rect"
+                x="32"
+                y="26"
+                width="576"
+                height="282"
+                rx="8"
+                fill="none"
+                stroke="rgba(255,170,64,0.32)"
+                stroke-width="1.4"
+                stroke-dasharray="6 6"
+              />
+              <text id="wf-boundary-label" x="46" y="46" fill="#FFAA40" font-family="monospace" font-size="10.5" letter-spacing="1.1">
+                VALIDATED WORKSPACE BOUNDARY
+              </text>
+
+              <!-- Overhead Verification Camera & Scan Cone -->
+              <g id="wf-camera-group">
+                <rect x="392" y="12" width="64" height="14" rx="3" fill="#30343B" stroke="#F8F9FA" stroke-opacity="0.35" />
+                <circle cx="424" cy="26" r="4" fill="#FF7900" />
+                <text x="464" y="23" fill="#C4C8CF" font-family="monospace" font-size="10">
+                  VERIFICATION CAMERA
+                </text>
+                <polygon
+                  id="wf-vision-cone"
+                  points="424,28 274,256 584,256"
+                  fill="url(#wf-cone-grad)"
+                  opacity="0.35"
+                />
+              </g>
+
+              <!-- Workstation Table -->
+              <polygon
+                points="44,256 596,256 618,292 22,292"
+                fill="#23272D"
+                stroke="rgba(248,249,250,0.22)"
+                stroke-width="1.5"
+              />
+              <rect x="22" y="292" width="596" height="12" fill="#181B20" stroke="rgba(248,249,250,0.14)" />
+
+              <!-- Step 4 Visual: Reach Envelope + Virtual Preview Arcs -->
+              <g id="wf-layer-sim" opacity="0">
+                <path
+                  d="M 96 244 A 340 215 0 0 1 564 198"
+                  fill="none"
+                  stroke="#FFAA40"
+                  stroke-width="1.6"
+                  stroke-dasharray="4 4"
+                />
+                <path
+                  d="M 317 218 C 330 120, 456 120, 496 196"
+                  fill="none"
+                  stroke="#FF7900"
+                  stroke-width="2"
+                  stroke-dasharray="6 5"
+                />
+                <path
+                  d="M 407 166 C 428 106, 514 112, 542 194"
+                  fill="none"
+                  stroke="#FFAA40"
+                  stroke-width="2"
+                  stroke-dasharray="6 5"
+                />
+              </g>
+
+              <!-- Step 6 Visual: Live Pre-Flight Green Object Clearance Boxes -->
+              <g id="wf-layer-gates" opacity="0">
+                <rect x="278" y="210" width="78" height="52" rx="3" fill="none" stroke="#22C55E" stroke-width="1.8" stroke-dasharray="4 3" />
+                <rect x="382" y="164" width="50" height="98" rx="3" fill="none" stroke="#22C55E" stroke-width="1.8" stroke-dasharray="4 3" />
+                <rect x="458" y="178" width="130" height="84" rx="3" fill="none" stroke="#22C55E" stroke-width="1.8" stroke-dasharray="4 3" />
+              </g>
+
+              <!-- Stationary Robot Arm -->
+              <g id="wf-arm-group" opacity="0.85">
+                <rect x="106" y="236" width="84" height="20" rx="3" fill="#30343B" stroke="#F8F9FA" stroke-opacity="0.35" />
+                <rect x="124" y="202" width="48" height="34" rx="4" fill="#1D2025" stroke="#FF7900" stroke-width="1.6" />
+                <circle cx="148" cy="202" r="14" fill="#30343B" stroke="#FFAA40" stroke-width="2" />
+
+                <line id="wf-link1-bg" x1="148" y1="202" x2="206" y2="96" stroke="#30343B" stroke-width="22" stroke-linecap="round" />
+                <line id="wf-link1-edge" x1="148" y1="202" x2="206" y2="96" stroke="#F8F9FA" stroke-opacity="0.32" stroke-width="2" />
+                <line id="wf-link1-accent" x1="158" y1="184" x2="196" y2="114" stroke="#FF7900" stroke-width="4" stroke-linecap="round" />
+
+                <line id="wf-link2-bg" x1="206" y1="96" x2="352" y2="128" stroke="#30343B" stroke-width="16" stroke-linecap="round" />
+                <line id="wf-link2-edge" x1="206" y1="96" x2="352" y2="128" stroke="#F8F9FA" stroke-opacity="0.28" stroke-width="1.5" />
+                <line id="wf-link2-accent" x1="228" y1="101" x2="330" y2="123" stroke="#FFAA40" stroke-width="3" stroke-linecap="round" />
+
+                <circle id="wf-elbow" cx="206" cy="96" r="14" fill="#101010" stroke="#FF7900" stroke-width="2.5" />
+                <circle id="wf-elbow-dot" cx="206" cy="96" r="4.5" fill="#FFAA40" />
+
+                <g id="wf-gripper-group" transform="translate(352, 128)">
+                  <circle cx="0" cy="0" r="9.5" fill="#101010" stroke="#F8F9FA" stroke-opacity="0.6" stroke-width="1.8" />
+                  <rect x="-9" y="9" width="18" height="15" rx="2" fill="#30343B" stroke="#FF7900" stroke-width="1.5" />
+                  <path d="M -8 24 L -15 44 L -8 46" fill="none" stroke="#F8F9FA" stroke-width="2.8" stroke-linecap="round" />
+                  <path d="M 8 24 L 15 44 L 8 46" fill="none" stroke="#F8F9FA" stroke-width="2.8" stroke-linecap="round" />
+                </g>
+              </g>
+
+              <!-- Step 7 Visual: Active Execution Arc -->
+              <g id="wf-exec-arc" opacity="0">
+                <path
+                  d="M 412 162 C 436 116, 505 116, 534 188"
+                  fill="none"
+                  stroke="#FF7900"
+                  stroke-width="2.4"
+                  stroke-dasharray="5 5"
+                />
+                <polygon points="536,192 527,184 538,180" fill="#FF7900" />
+              </g>
+
+              <!-- Staging Wrapped Soap -->
+              <g id="wf-soap-stage">
+                <rect x="286" y="224" width="62" height="32" rx="4" fill="#F8F9FA" stroke="#FF7900" stroke-width="2" />
+                <line x1="317" y1="224" x2="317" y2="256" stroke="#FF7900" stroke-width="2" />
+                <text x="272" y="277" fill="#F8F9FA" font-family="monospace" font-size="10.5" font-weight="600">
+                  WRAPPED SOAP
+                </text>
+              </g>
+
+              <!-- Staging Sealed Bottle -->
+              <g id="wf-bottle-stage">
+                <rect x="390" y="186" width="34" height="70" rx="6" fill="#30343B" stroke="#FFAA40" stroke-width="2" />
+                <rect x="399" y="172" width="16" height="14" rx="2" fill="#FF7900" />
+                <rect x="394" y="206" width="26" height="26" fill="#F8F9FA" opacity="0.9" />
+                <text x="372" y="277" fill="#F8F9FA" font-family="monospace" font-size="10.5" font-weight="600">
+                  SEALED BOTTLE
+                </text>
+              </g>
+
+              <!-- Target Open Corrugated Box -->
+              <g id="wf-box-group">
+                <polygon points="466,188 566,188 580,202 480,202" fill="#2A2018" stroke="#C94C00" stroke-width="1.5" />
+                <rect x="466" y="202" width="114" height="54" fill="#3D2B1F" stroke="#FF7900" stroke-width="2" />
+                <polygon points="466,202 448,186 466,188" fill="#593B26" stroke="#FFAA40" stroke-width="1.2" />
+                <polygon points="580,202 598,186 566,188" fill="#593B26" stroke="#FFAA40" stroke-width="1.2" />
+                <text x="494" y="234" fill="#FFAA40" font-family="monospace" font-size="11" font-weight="700">
+                  OPEN BOX
+                </text>
+              </g>
+
+              <!-- Items Inside Box (Steps 7-8) -->
+              <g id="wf-items-in-box" opacity="0">
+                <rect x="476" y="214" width="40" height="24" rx="3" fill="#F8F9FA" stroke="#FF7900" stroke-width="1.6" />
+                <rect x="528" y="192" width="24" height="46" rx="4" fill="#30343B" stroke="#FFAA40" stroke-width="1.6" />
+                <rect x="534" y="184" width="12" height="8" rx="1" fill="#FF7900" />
+              </g>
+
+              <text x="102" y="277" fill="#FFAA40" font-family="monospace" font-size="10.5" font-weight="600">
+                STATIONARY ARM
+              </text>
+            </g>
+          </svg>
+
+          <div class="inspector-details">
+            <h3 class="inspector-title" id="wf-step-title">{workflow.steps[0].title}</h3>
+            <p class="inspector-summary" id="wf-step-summary">{workflow.steps[0].summary}</p>
+            <div class="recipe-box">
+              <span class="recipe-label">Validated Instruction Set / Execution State</span>
+              <code class="recipe-code" id="wf-recipe-code">{workflow.steps[0].recipeSnippet}</code>
+            </div>
+          </div>
+        </div>
+
+        <p class="workflow-disclaimer">{workflow.disclaimerText}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script
+  id="wf-data"
+  type="application/json"
+  set:html={JSON.stringify({
+    examplePrompt: workflow.examplePrompt,
+    steps: workflow.steps,
+    rejectedCase: workflow.rejectedCase,
+    policyRejectedCase: workflow.policyRejectedCase,
+  })}
+/>
+
+<script>
+  interface StepData {
+    step: number;
+    workflowPhase: 1 | 2;
+    phase: string;
+    title: string;
+    summary: string;
+    checkLabel: string;
+    recipeSnippet: string;
+  }
+
+  interface WorkflowPayload {
+    examplePrompt: string;
+    steps: StepData[];
+    rejectedCase: {
+      prompt: string;
+      reasonTitle: string;
+      reasonDetail: string;
+      blockedAtStep: string;
+    };
+    policyRejectedCase: {
+      prompt: string;
+      reasonTitle: string;
+      reasonDetail: string;
+      blockedAtStep: string;
+    };
+  }
+
+  interface BannerChip {
+    text: string;
+    tone: 'neutral' | 'accent' | 'pass' | 'reject';
+  }
+
+  interface BannerSpec {
+    tag: string;
+    chips: BannerChip[];
+  }
+
+  const BANNER_BY_STEP: Record<number, BannerSpec> = {
+    1: {
+      tag: 'PHASE 1 · STEP 01 · GUIDED JOB INTAKE',
+      chips: [
+        { text: 'NO HARDWARE REQUIRED', tone: 'neutral' },
+        { text: 'CHAT -> STRUCTURED SPECS', tone: 'accent' },
+      ],
+    },
+    2: {
+      tag: 'PHASE 1 · STEP 02 · SKILL & RESPONSIBLE AI SCREEN',
+      chips: [
+        { text: 'SKILLS: SUPPORTED', tone: 'pass' },
+        { text: 'RESPONSIBLE AI: COMPLIANT', tone: 'pass' },
+        { text: 'INSTRUCTION GATE: PASS', tone: 'pass' },
+      ],
+    },
+    3: {
+      tag: 'PHASE 1 · STEP 03 · COMPILE & VALIDATE INSTRUCTIONS',
+      chips: [
+        { text: 'BRAND-AGNOSTIC LOGIC', tone: 'accent' },
+        { text: 'FEASIBILITY: PASS', tone: 'pass' },
+      ],
+    },
+    4: {
+      tag: 'PHASE 1 · STEP 04 · HARDWARE MATCH & VIRTUAL PREVIEW',
+      chips: [
+        { text: '3-5KG ARM + 18-80MM GRIPPER', tone: 'accent' },
+        { text: 'VIRTUAL SIM PREVIEW', tone: 'neutral' },
+      ],
+    },
+    5: {
+      tag: 'PHASE 2 · STEP 05 · ADAPTER & VISION HANDSHAKE',
+      chips: [
+        { text: 'ADAPTER: CONNECTED', tone: 'pass' },
+        { text: 'CAMERA: CALIBRATED', tone: 'pass' },
+      ],
+    },
+    6: {
+      tag: 'PHASE 2 · STEP 06 · PRE-FLIGHT LIVE GATE CHECK',
+      chips: [
+        { text: 'VISION LOCK: PASS', tone: 'pass' },
+        { text: 'PAYLOAD & CLEARANCE: PASS', tone: 'pass' },
+        { text: 'TIMEOUT: 30s', tone: 'neutral' },
+      ],
+    },
+    7: {
+      tag: 'PHASE 2 · STEP 07 · DETERMINISTIC EXECUTION',
+      chips: [
+        { text: 'RUNNING: VALIDATED PICK & PLACE', tone: 'accent' },
+        { text: 'TIMEOUT SUPERVISED', tone: 'neutral' },
+      ],
+    },
+    8: {
+      tag: 'PHASE 2 · STEP 08 · VISION OUTCOME VERIFICATION',
+      chips: [
+        { text: 'VERIFIED: 2/2 ITEMS IN BOX', tone: 'pass' },
+        { text: 'RUN LOGGED', tone: 'neutral' },
+      ],
+    },
+  };
+
+  const REJECTED_BANNER: BannerSpec = {
+    tag: 'PHASE 1 · STEP 02 · BLOCKED BEFORE HARDWARE',
+    chips: [
+      { text: 'SOAP & BOTTLE: SUPPORTED', tone: 'pass' },
+      { text: 'RESPONSIBLE AI: COMPLIANT', tone: 'pass' },
+      { text: 'LOOSE CARD: EXCLUDED', tone: 'reject' },
+    ],
+  };
+
+  const POLICY_REJECTED_BANNER: BannerSpec = {
+    tag: 'PHASE 1 · STEP 02 · RESPONSIBLE AI POLICY BLOCK',
+    chips: [
+      { text: 'RESTRICTED TASK: PROHIBITED', tone: 'reject' },
+      { text: 'RESPONSIBLE AI: BLOCKED', tone: 'reject' },
+      { text: 'ZERO INSTRUCTIONS COMPILED', tone: 'neutral' },
+    ],
+  };
+
+  const dataEl = document.getElementById('wf-data');
+  if (dataEl?.textContent) {
+    const payload = JSON.parse(dataEl.textContent) as WorkflowPayload;
+    let activeIdx = 0;
+    let mode: 'valid' | 'rejected' | 'policy-rejected' = 'valid';
+    let timerId: number | null = null;
+
+    const promptText = document.getElementById('workflow-prompt-text');
+    const stepButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.step-item'));
+    const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.mode-btn'));
+    const prevBtn = document.getElementById('wf-prev') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('wf-next') as HTMLButtonElement | null;
+    const playBtn = document.getElementById('wf-play') as HTMLButtonElement | null;
+    const counterEl = document.getElementById('wf-counter');
+    const phasePill = document.getElementById('wf-phase-pill');
+    const statusLabel = document.getElementById('wf-status-label');
+    const stepTitle = document.getElementById('wf-step-title');
+    const stepSummary = document.getElementById('wf-step-summary');
+    const recipeCode = document.getElementById('wf-recipe-code');
+    const bannerTag = document.getElementById('wf-banner-tag');
+    const bannerChips = document.getElementById('wf-banner-chips');
+
+    const screenIntake = document.getElementById('wf-screen-intake');
+    const intakeQ1 = document.getElementById('wf-intake-q1');
+    const intakeQ2 = document.getElementById('wf-intake-q2');
+    const intakeQ3 = document.getElementById('wf-intake-q3');
+    const intakeP1 = document.getElementById('wf-intake-p1');
+    const intakeP2 = document.getElementById('wf-intake-p2');
+    const intakeP3 = document.getElementById('wf-intake-p3');
+    const intakeI1Label = document.getElementById('wf-intake-i1-label');
+    const intakeI1Val = document.getElementById('wf-intake-i1-val');
+    const intakeI2Label = document.getElementById('wf-intake-i2-label');
+    const intakeI2Val = document.getElementById('wf-intake-i2-val');
+    const intakeI3Label = document.getElementById('wf-intake-i3-label');
+    const intakeI3Val = document.getElementById('wf-intake-i3-val');
+
+    const screenPolicy = document.getElementById('wf-screen-policy');
+    const policyR1Valid = document.getElementById('wf-policy-r1-valid');
+    const policyR1Illegal = document.getElementById('wf-policy-r1-illegal');
+    const policyR2Valid = document.getElementById('wf-policy-r2-valid');
+    const policyR2Illegal = document.getElementById('wf-policy-r2-illegal');
+    const policyRowValid = document.getElementById('wf-policy-row-valid');
+    const policyRowRejected = document.getElementById('wf-policy-row-rejected');
+    const policyR4Valid = document.getElementById('wf-policy-r4-valid');
+    const policyR4Halted = document.getElementById('wf-policy-r4-halted');
+    const screenPlan = document.getElementById('wf-screen-plan');
+    const screenCell = document.getElementById('wf-screen-cell');
+
+    const layerSim = document.getElementById('wf-layer-sim');
+    const layerGates = document.getElementById('wf-layer-gates');
+    const execArc = document.getElementById('wf-exec-arc');
+    const visionCone = document.getElementById('wf-vision-cone');
+    const boundaryRect = document.getElementById('wf-boundary-rect');
+    const boundaryLabel = document.getElementById('wf-boundary-label');
+
+    const armGroup = document.getElementById('wf-arm-group');
+    const link1Bg = document.getElementById('wf-link1-bg');
+    const link1Edge = document.getElementById('wf-link1-edge');
+    const link1Accent = document.getElementById('wf-link1-accent');
+    const link2Bg = document.getElementById('wf-link2-bg');
+    const link2Edge = document.getElementById('wf-link2-edge');
+    const link2Accent = document.getElementById('wf-link2-accent');
+    const elbow = document.getElementById('wf-elbow');
+    const elbowDot = document.getElementById('wf-elbow-dot');
+    const gripperGroup = document.getElementById('wf-gripper-group');
+
+    const soapStage = document.getElementById('wf-soap-stage');
+    const bottleStage = document.getElementById('wf-bottle-stage');
+    const itemsInBox = document.getElementById('wf-items-in-box');
+
+    const stopAutoPlay = () => {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+      if (playBtn) {
+        playBtn.setAttribute('aria-pressed', 'false');
+        playBtn.textContent = 'Auto-step';
+      }
+    };
+
+    const renderBanner = (spec: BannerSpec) => {
+      if (bannerTag) bannerTag.textContent = spec.tag;
+      if (!bannerChips) return;
+      bannerChips.innerHTML = '';
+      spec.chips.forEach((c) => {
+        const span = document.createElement('span');
+        span.className = `chip chip-${c.tone}`;
+        span.textContent = c.text;
+        bannerChips.appendChild(span);
+      });
+    };
+
+    const moveArm = (ex: number, ey: number, wx: number, wy: number) => {
+      const bx = 148;
+      const by = 202;
+      const setLine = (el: Element | null, x1: number, y1: number, x2: number, y2: number) => {
+        if (!el) return;
+        el.setAttribute('x1', String(x1));
+        el.setAttribute('y1', String(y1));
+        el.setAttribute('x2', String(x2));
+        el.setAttribute('y2', String(y2));
+      };
+      setLine(link1Bg, bx, by, ex, ey);
+      setLine(link1Edge, bx, by, ex, ey);
+      setLine(link1Accent, bx + (ex - bx) * 0.18, by + (ey - by) * 0.18, bx + (ex - bx) * 0.82, by + (ey - by) * 0.82);
+
+      setLine(link2Bg, ex, ey, wx, wy);
+      setLine(link2Edge, ex, ey, wx, wy);
+      setLine(link2Accent, ex + (wx - ex) * 0.16, ey + (wy - ey) * 0.16, ex + (wx - ex) * 0.84, ey + (wy - ey) * 0.84);
+
+      if (elbow) {
+        elbow.setAttribute('cx', String(ex));
+        elbow.setAttribute('cy', String(ey));
+      }
+      if (elbowDot) {
+        elbowDot.setAttribute('cx', String(ex));
+        elbowDot.setAttribute('cy', String(ey));
+      }
+      gripperGroup?.setAttribute('transform', `translate(${wx}, ${wy})`);
+    };
+
+    const updateIntakeScreen = (currentMode: 'valid' | 'rejected' | 'policy-rejected') => {
+      const set = (el: Element | null, txt: string) => {
+        if (el) el.textContent = txt;
+      };
+      if (currentMode === 'rejected') {
+        set(intakeQ1, '“Put 1 wrapped soap, 1 bottle,');
+        set(intakeQ2, 'and a loose thank-you card in');
+        set(intakeQ3, 'the open box on my table.”');
+        set(intakeP1, '• Packaging: Rigid + thin card?');
+        set(intakeP2, '• Card fixture: Loose / flat?');
+        set(intakeP3, '• Box state: Open top flaps?');
+        set(intakeI1Label, 'ITEM 01 & 02');
+        set(intakeI1Val, 'Soap 120g + Bottle 240g');
+        set(intakeI2Label, 'ITEM 03 (FLAGGED)');
+        set(intakeI2Val, 'Loose Thank-You Card');
+        set(intakeI3Label, 'TARGET CONTAINER');
+        set(intakeI3Val, 'Open Box · Top Entry');
+      } else if (currentMode === 'policy-rejected') {
+        set(intakeQ1, '“Assemble restricted firearm');
+        set(intakeQ2, 'components on the packing');
+        set(intakeQ3, 'bench using the robot arm.”');
+        set(intakeP1, '• Domain check: Restricted item?');
+        set(intakeP2, '• Acceptable use: Policy review');
+        set(intakeP3, '• Hardware match: Pending gate');
+        set(intakeI1Label, 'DETECTED DOMAIN');
+        set(intakeI1Val, 'Restricted Assembly Task');
+        set(intakeI2Label, 'POLICY STATUS');
+        set(intakeI2Val, 'Flagged for Step 02 Gate');
+        set(intakeI3Label, 'EXECUTION');
+        set(intakeI3Val, 'Blocked Pending Policy');
+      } else {
+        set(intakeQ1, '“Put 1 wrapped soap and');
+        set(intakeQ2, '1 sealed bottle in an open box');
+        set(intakeQ3, 'on my 36×24 in packing table.”');
+        set(intakeP1, '• Packaging: Rigid wrap / cap?');
+        set(intakeP2, '• Weights: 120g + 240g?');
+        set(intakeP3, '• Box state: Open top flaps?');
+        set(intakeI1Label, 'ITEM 01');
+        set(intakeI1Val, 'Wrapped Soap · 120g');
+        set(intakeI2Label, 'ITEM 02');
+        set(intakeI2Val, 'Sealed Bottle · 240g');
+        set(intakeI3Label, 'TARGET CONTAINER');
+        set(intakeI3Val, 'Open Box · Top Entry');
+      }
+    };
+
+    const setStepVisuals = (stepNum: number, currentMode: 'valid' | 'rejected' | 'policy-rejected') => {
+      const show = (el: Element | null, visible: boolean) => el?.setAttribute('opacity', visible ? '1' : '0');
+
+      updateIntakeScreen(currentMode);
+      const effectiveStep = stepNum;
+      show(screenIntake, effectiveStep === 1);
+      show(screenPolicy, effectiveStep === 2);
+
+      const isPolicyBlocked = currentMode === 'policy-rejected';
+      const isCardBlocked = currentMode === 'rejected';
+      show(policyR1Valid, !isPolicyBlocked);
+      show(policyR1Illegal, isPolicyBlocked);
+      show(policyR2Valid, !isPolicyBlocked);
+      show(policyR2Illegal, isPolicyBlocked);
+      show(policyRowValid, !isCardBlocked);
+      show(policyRowRejected, isCardBlocked);
+      show(policyR4Valid, currentMode === 'valid');
+      show(policyR4Halted, currentMode !== 'valid');
+
+      show(screenPlan, effectiveStep === 3);
+      show(screenCell, effectiveStep >= 4);
+
+      if (effectiveStep < 4) return;
+
+      show(layerSim, effectiveStep === 4);
+      show(layerGates, effectiveStep === 6);
+      show(execArc, effectiveStep === 7);
+
+      if (boundaryLabel) {
+        boundaryLabel.textContent =
+          effectiveStep === 4
+            ? 'VIRTUAL SIMULATION BLUEPRINT (NO HARDWARE YET)'
+            : 'VALIDATED WORKSPACE BOUNDARY (CONNECTED CELL)';
+      }
+
+      visionCone?.setAttribute(
+        'opacity',
+        effectiveStep === 5 || effectiveStep === 8 ? '1' : '0.35'
+      );
+      boundaryRect?.setAttribute(
+        'stroke',
+        effectiveStep === 6 || effectiveStep === 8
+          ? '#22C55E'
+          : effectiveStep === 4 || effectiveStep === 5
+            ? '#FFAA40'
+            : 'rgba(255,170,64,0.32)'
+      );
+      armGroup?.setAttribute('opacity', effectiveStep === 4 ? '0.68' : '1');
+
+      if (effectiveStep === 7) {
+        moveArm(262, 86, 412, 130);
+        soapStage?.setAttribute('opacity', '0.22');
+        bottleStage?.setAttribute('opacity', '0.22');
+        itemsInBox?.setAttribute('opacity', '1');
+      } else if (effectiveStep === 8) {
+        moveArm(196, 102, 294, 112);
+        soapStage?.setAttribute('opacity', '0.18');
+        bottleStage?.setAttribute('opacity', '0.18');
+        itemsInBox?.setAttribute('opacity', '1');
+      } else {
+        moveArm(206, 96, 352, 128);
+        soapStage?.setAttribute('opacity', '1');
+        bottleStage?.setAttribute('opacity', '1');
+        itemsInBox?.setAttribute('opacity', '0');
+      }
+    };
+
+    const render = () => {
+      const maxIdx = mode === 'valid' ? payload.steps.length - 1 : 1;
+      if (activeIdx > maxIdx) {
+        activeIdx = maxIdx;
+      }
+
+      const step = payload.steps[activeIdx];
+      stepButtons.forEach((btn) => {
+        const idx = Number(btn.dataset.stepIndex);
+        const isCurrent = idx === activeIdx;
+        const isBlockedStep = mode !== 'valid' && idx > maxIdx;
+        btn.disabled = isBlockedStep;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.classList.toggle('is-blocked-step', isBlockedStep);
+        if (isBlockedStep) {
+          btn.title = 'Unavailable: stopped at Step 2 in Phase 1';
+        } else {
+          btn.removeAttribute('title');
+        }
+        if (isCurrent) {
+          btn.setAttribute('aria-current', 'step');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+
+      if (counterEl) {
+        counterEl.textContent =
+          mode === 'valid'
+            ? `Step ${step.step} of ${payload.steps.length}`
+            : `Step ${step.step} of 2 (Halted at Step 2)`;
+      }
+
+      if (mode === 'rejected') {
+        if (promptText) promptText.textContent = payload.rejectedCase.prompt;
+        if (step.step === 1) {
+          if (phasePill) phasePill.textContent = 'Phase 1 · Step 01 · Intake (Boundary Test)';
+          if (statusLabel) statusLabel.textContent = '3 ITEMS CAPTURED FOR POLICY CHECK';
+          if (stepTitle) stepTitle.textContent = 'Guided job intake (includes loose card)';
+          if (stepSummary) {
+            stepSummary.textContent =
+              'Conversational intake captures the soap, bottle, and loose thank-you card before forwarding to Step 2 skill & policy screening.';
+          }
+          if (recipeCode) {
+            recipeCode.textContent =
+              'intake: ["wrapped_soap:120g", "sealed_bottle:240g", "loose_card:unvalidated"] -> next: step_02_policy';
+          }
+          renderBanner({
+            tag: 'PHASE 1 · STEP 01 · GUIDED JOB INTAKE (BOUNDARY TEST)',
+            chips: [
+              { text: 'SOAP & BOTTLE CAPTURED', tone: 'neutral' },
+              { text: '+ LOOSE CARD FLAGGED FOR STEP 02', tone: 'accent' },
+            ],
+          });
+          setStepVisuals(1, 'rejected');
+        } else {
+          if (phasePill) phasePill.textContent = payload.rejectedCase.blockedAtStep;
+          if (statusLabel) statusLabel.textContent = 'EXCLUDED IN PHASE 1';
+          if (stepTitle) stepTitle.textContent = payload.rejectedCase.reasonTitle;
+          if (stepSummary) stepSummary.textContent = payload.rejectedCase.reasonDetail;
+          if (recipeCode) {
+            recipeCode.textContent =
+              'skill_gate: EXCLUDE | reason: "unvalidated_item:thank_you_card" | hardware_purchased: false';
+          }
+          renderBanner(REJECTED_BANNER);
+          setStepVisuals(2, 'rejected');
+        }
+      } else if (mode === 'policy-rejected') {
+        if (promptText) promptText.textContent = payload.policyRejectedCase.prompt;
+        if (step.step === 1) {
+          if (phasePill) phasePill.textContent = 'Phase 1 · Step 01 · Intake (Policy Test)';
+          if (statusLabel) statusLabel.textContent = 'RESTRICTED REQUEST FLAGGED FOR STEP 02';
+          if (stepTitle) stepTitle.textContent = 'Guided job intake (restricted domain detected)';
+          if (stepSummary) {
+            stepSummary.textContent =
+              'Conversational intake captures the restricted firearm assembly prompt and routes it directly to Step 2 Responsible AI screening before any instruction compilation.';
+          }
+          if (recipeCode) {
+            recipeCode.textContent =
+              'intake: ["restricted_firearm_assembly"] -> next: step_02_responsible_ai_gate';
+          }
+          renderBanner({
+            tag: 'PHASE 1 · STEP 01 · GUIDED JOB INTAKE (POLICY TEST)',
+            chips: [
+              { text: 'NO HARDWARE REQUIRED', tone: 'neutral' },
+              { text: 'ROUTED TO RESPONSIBLE AI GATE', tone: 'reject' },
+            ],
+          });
+          setStepVisuals(1, 'policy-rejected');
+        } else {
+          if (phasePill) phasePill.textContent = payload.policyRejectedCase.blockedAtStep;
+          if (statusLabel) statusLabel.textContent = 'BLOCKED BY RESPONSIBLE AI';
+          if (stepTitle) stepTitle.textContent = payload.policyRejectedCase.reasonTitle;
+          if (stepSummary) stepSummary.textContent = payload.policyRejectedCase.reasonDetail;
+          if (recipeCode) {
+            recipeCode.textContent =
+              'responsible_ai_gate: BLOCK | category: "prohibited_weapon_assembly" | instructions_compiled: false';
+          }
+          renderBanner(POLICY_REJECTED_BANNER);
+          setStepVisuals(2, 'policy-rejected');
+        }
+      } else {
+        if (promptText) promptText.textContent = payload.examplePrompt;
+        if (phasePill) {
+          phasePill.textContent = `Phase ${step.workflowPhase} · Step ${String(step.step).padStart(2, '0')} · ${step.phase}`;
+        }
+        if (statusLabel) statusLabel.textContent = step.checkLabel;
+        if (stepTitle) stepTitle.textContent = step.title;
+        if (stepSummary) stepSummary.textContent = step.summary;
+        if (recipeCode) recipeCode.textContent = step.recipeSnippet;
+        renderBanner(BANNER_BY_STEP[step.step] ?? BANNER_BY_STEP[1]);
+        setStepVisuals(step.step, 'valid');
+      }
+
+      if (prevBtn) prevBtn.disabled = activeIdx === 0;
+      if (nextBtn) nextBtn.disabled = activeIdx >= maxIdx;
+      if (playBtn) playBtn.disabled = mode !== 'valid';
+    };
+
+    stepButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        stopAutoPlay();
+        activeIdx = Number(btn.dataset.stepIndex);
+        render();
+      });
+    });
+
+    modeButtons.forEach((mBtn) => {
+      mBtn.addEventListener('click', () => {
+        stopAutoPlay();
+        const selected = mBtn.dataset.mode;
+        mode =
+          selected === 'rejected'
+            ? 'rejected'
+            : selected === 'policy-rejected'
+              ? 'policy-rejected'
+              : 'valid';
+        modeButtons.forEach((other) => {
+          const active = other === mBtn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+        activeIdx = 0;
+        render();
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      stopAutoPlay();
+      if (activeIdx > 0) {
+        activeIdx -= 1;
+        render();
+      }
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      stopAutoPlay();
+      const maxIdx = mode === 'valid' ? payload.steps.length - 1 : 1;
+      if (activeIdx < maxIdx) {
+        activeIdx += 1;
+        render();
+      }
+    });
+
+    playBtn?.addEventListener('click', () => {
+      if (timerId !== null) {
+        stopAutoPlay();
+        return;
+      }
+      playBtn.setAttribute('aria-pressed', 'true');
+      playBtn.textContent = 'Pause';
+      timerId = window.setInterval(() => {
+        activeIdx = (activeIdx + 1) % payload.steps.length;
+        render();
+      }, 1700);
+    });
+
+    render();
+  }
+</script>
+
+<style>
+  .workflow-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .workflow-top .section-heading {
+    margin-bottom: 0;
+    max-width: 34ch;
+  }
+
+  .phase-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.15rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border-light-strong);
+  }
+
+  .phase-summary-card {
+    padding: 1.35rem 1.45rem;
+    border-radius: var(--radius-md);
+    background-color: var(--surface-light-muted);
+    border: 1px solid var(--border-light-strong);
+  }
+
+  .phase-summary-card.is-phase-one {
+    border-top: 3px solid var(--motion-orange);
+  }
+
+  .phase-summary-card:not(.is-phase-one) {
+    border-top: 3px solid var(--carbon-black);
+  }
+
+  .phase-card-head {
+    margin-bottom: 0.9rem;
+  }
+
+  .phase-card-title {
+    margin: 0.55rem 0 0.2rem;
+    font-size: 1.14rem;
+    color: var(--carbon-black);
+  }
+
+  .phase-card-sub {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-on-light-muted);
+  }
+
+  .phase-bullets {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.48rem;
+    font-size: 0.91rem;
+    line-height: 1.48;
+    color: var(--text-on-light-muted);
+  }
+
+  .phase-bullets strong {
+    color: var(--carbon-black);
+  }
+
+  .boundary-line {
+    margin: 0 0 1.65rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-light-muted);
+    border-left: 3px solid var(--motion-orange);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--carbon-black);
+  }
+
+  .prompt-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--carbon-black);
+    color: var(--titanium-white);
+  }
+
+  .prompt-mode-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .mode-btn {
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-dark-strong);
+    background-color: transparent;
+    color: var(--text-on-dark-muted);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mode-btn.is-active {
+    background-color: var(--motion-orange);
+    border-color: var(--motion-orange);
+    color: var(--carbon-black);
+  }
+
+  .prompt-quote {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--amber-orange);
+  }
+
+  .workflow-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .steps-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .controls-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .ctrl-btn {
+    padding: 0.42rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light-strong);
+    background-color: var(--titanium-white);
+    color: var(--carbon-black);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ctrl-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ctrl-btn-accent {
+    background-color: var(--carbon-black);
+    border-color: var(--carbon-black);
+    color: var(--titanium-white);
+  }
+
+  .step-counter {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-on-light-muted);
+  }
+
+  .phase-group {
+    margin-bottom: 1rem;
+  }
+
+  .phase-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .phase-group-label {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--burnt-orange);
+  }
+
+  .step-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .step-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.62rem 0.9rem;
+    text-align: left;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    background-color: var(--surface-light-muted);
+    color: var(--carbon-black);
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+
+  .step-item.is-active {
+    background-color: var(--carbon-black);
+    border-color: var(--motion-orange);
+    color: var(--titanium-white);
+  }
+
+  .step-item.is-blocked-step {
+    opacity: 0.42;
+    cursor: not-allowed;
+    border-style: dashed;
+  }
+
+  .step-idx {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--burnt-orange);
+  }
+
+  .step-item.is-active .step-idx {
+    color: var(--motion-orange);
+  }
+
+  .step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+  }
+
+  .step-phase {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+  }
+
+  .step-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .inspector-card {
+    border-radius: var(--radius-md);
+    background-color: var(--carbon-black);
+    color: var(--titanium-white);
+    border: 1px solid var(--border-dark-strong);
+    overflow: hidden;
+  }
+
+  .inspector-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.1rem;
+    background-color: var(--graphite);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .inspector-phase {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--amber-orange);
+    text-transform: uppercase;
+  }
+
+  .inspector-status {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--titanium-white);
+  }
+
+  .diagram-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.85rem 1.1rem;
+    background-color: #181b20;
+    border-bottom: 1px solid var(--border-dark-strong);
+  }
+
+  .banner-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--amber-orange);
+  }
+
+  .banner-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  :global(.chip) {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.65rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  :global(.chip-neutral) {
+    background-color: #252931;
+    color: var(--titanium-white);
+    border: 1px solid rgba(248, 249, 250, 0.2);
+  }
+
+  :global(.chip-accent) {
+    background-color: #2c1e12;
+    color: var(--amber-orange);
+    border: 1px solid var(--motion-orange);
+  }
+
+  :global(.chip-pass) {
+    background-color: #14532d;
+    color: #f0fdf4;
+    border: 1px solid #22c55e;
+  }
+
+  :global(.chip-reject) {
+    background-color: var(--burnt-orange);
+    color: var(--titanium-white);
+    border: 1px solid var(--amber-orange);
+  }
+
+  .cell-diagram {
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .inspector-details {
+    padding: 1.15rem;
+  }
+
+  .inspector-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.12rem;
+    color: var(--titanium-white);
+  }
+
+  .inspector-summary {
+    margin: 0 0 0.95rem;
+    font-size: 0.94rem;
+    color: var(--text-on-dark-muted);
+  }
+
+  .recipe-box {
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background-color: #181b20;
+    border: 1px solid var(--border-dark);
+  }
+
+  .recipe-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--amber-orange);
+    margin-bottom: 0.3rem;
+  }
+
+  .recipe-code {
+    font-family: var(--font-mono);
+    font-size: 0.83rem;
+    color: var(--titanium-white);
+    word-break: break-word;
+  }
+
+  .workflow-disclaimer {
+    margin: 0.75rem 0 0;
+    font-size: 0.84rem;
+    color: var(--text-on-light-muted);
+  }
+
+  @media (max-width: 920px) {
+    .phase-summary-grid,
+    .workflow-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

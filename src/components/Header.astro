@@ -1,0 +1,239 @@
+---
+import { siteContent } from '../config/siteContent';
+import { assetUrl } from '../utils/url';
+
+const { brand, navigation, hero } = siteContent;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand-link" aria-label={`${brand.name} — ${brand.tagline}`}>
+      <img
+        src={assetUrl(brand.darkSurfaceLogo)}
+        alt={`${brand.name} — ${brand.tagline}`}
+        width={brand.logoWidth}
+        height={brand.logoHeight}
+        class="brand-logo"
+        fetchpriority="high"
+      />
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        {
+          navigation.map((item) => (
+            <li>
+              <a href={item.href} class="nav-link">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="#contact" class="btn btn-primary header-cta">
+        {hero.primaryCtaLabel}
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Open navigation menu"
+    >
+      <span class="menu-bar" aria-hidden="true"></span>
+      <span class="menu-bar" aria-hidden="true"></span>
+      <span class="menu-bar" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <div class="container mobile-nav-inner">
+      <ul class="mobile-nav-list">
+        {
+          navigation.map((item) => (
+            <li>
+              <a href={item.href} class="mobile-nav-link">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="#contact" class="btn btn-primary mobile-cta">
+        {hero.primaryCtaLabel}
+      </a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(16, 16, 16, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: var(--header-height);
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding-block: 0.35rem;
+  }
+
+  .brand-logo {
+    width: auto;
+    height: 38px;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-on-dark-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 140ms ease;
+  }
+
+  .nav-link:hover {
+    color: var(--amber-orange);
+  }
+
+  .header-cta {
+    min-height: 40px;
+    padding: 0.5rem 1rem;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0.5rem;
+    background: var(--graphite);
+    border: 1px solid var(--border-dark-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .menu-bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--titanium-white);
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--border-dark);
+    background-color: var(--carbon-black);
+    padding-block: 1.25rem 1.75rem;
+  }
+
+  .mobile-nav-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: 0.65rem 0.25rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--titanium-white);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .mobile-nav-link:hover {
+    color: var(--amber-orange);
+  }
+
+  .mobile-cta {
+    width: 100%;
+  }
+
+  @media (max-width: 1020px) {
+    .desktop-nav {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+</style>
+
+<script>
+  const toggleBtn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const mobileNav = document.querySelector<HTMLElement>('#mobile-nav');
+
+  if (toggleBtn && mobileNav) {
+    const closeMenu = () => {
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.setAttribute('aria-label', 'Open navigation menu');
+      mobileNav.hidden = true;
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        closeMenu();
+      } else {
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        toggleBtn.setAttribute('aria-label', 'Close navigation menu');
+        mobileNav.hidden = false;
+      }
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !mobileNav.hidden) {
+        closeMenu();
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,363 @@
+---
+import { siteContent } from '../config/siteContent';
+import { assetUrl } from '../utils/url';
+
+const { brand, hero } = siteContent;
+---
+
+<section id="top" class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-brand-strip">
+        <span class="pill pill-graphite">{hero.eyebrow}</span>
+      </div>
+
+      <h1 class="hero-headline">{hero.headline}</h1>
+
+      <p class="hero-lead">{hero.supportingLead}</p>
+      <p class="hero-body">{hero.supportingBody}</p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">{hero.primaryCtaLabel}</a>
+        <a href="#problem-gap" class="btn btn-secondary-dark">{hero.secondaryCtaLabel}</a>
+      </div>
+
+      <div class="hero-brand-lockup">
+        <img
+          src={assetUrl(brand.darkSurfaceLogo)}
+          alt={`${brand.name} — ${brand.tagline}`}
+          width={brand.logoWidth}
+          height={brand.logoHeight}
+          class="hero-wordmark"
+        />
+      </div>
+    </div>
+
+    <figure class="hero-visual">
+      <div class="schematic-frame">
+        <div class="schematic-header">
+          <span class="schematic-tag">CONCEPTUAL CELL SCHEMATIC</span>
+          <span class="schematic-meta">1 ARM · VISION · 2 ITEMS · 1 BOX</span>
+        </div>
+
+        <svg
+          viewBox="0 0 640 440"
+          role="img"
+          aria-labelledby="hero-schematic-title hero-schematic-desc"
+          class="schematic-svg"
+        >
+          <title id="hero-schematic-title">
+            Conceptual illustration of one stationary robotic arm with vision packing soap and a bottle into a box
+          </title>
+          <desc id="hero-schematic-desc">
+            Technical schematic showing a tabletop workstation with one stationary robotic arm, an overhead vision check cone, a wrapped soap bar, a sealed bottle, and an open corrugated box.
+          </desc>
+
+          <defs>
+            <pattern id="grid-minor" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(248,249,250,0.05)" stroke-width="1" />
+            </pattern>
+            <linearGradient id="cone-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FF7900" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#FF7900" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="640" height="440" fill="#14161A" />
+          <rect x="0" y="0" width="640" height="440" fill="url(#grid-minor)" />
+
+          <rect
+            x="44"
+            y="42"
+            width="552"
+            height="344"
+            rx="8"
+            fill="none"
+            stroke="rgba(255,170,64,0.28)"
+            stroke-width="1.25"
+            stroke-dasharray="6 6"
+          />
+          <text x="58" y="64" fill="#FFAA40" font-family="monospace" font-size="11" letter-spacing="1.2">
+            VALIDATED WORKSPACE BOUNDARY
+          </text>
+
+          <rect x="380" y="24" width="64" height="16" rx="3" fill="#30343B" stroke="#F8F9FA" stroke-opacity="0.3" />
+          <circle cx="412" cy="40" r="4" fill="#FF7900" />
+          <polygon points="412,42 295,285 565,285" fill="url(#cone-grad)" />
+          <text x="454" y="36" fill="#C4C8CF" font-family="monospace" font-size="10">
+            VERIFICATION CAMERA
+          </text>
+
+          <polygon
+            points="56,334 584,334 612,374 28,374"
+            fill="#23272D"
+            stroke="rgba(248,249,250,0.22)"
+            stroke-width="1.5"
+          />
+          <rect x="28" y="374" width="584" height="12" fill="#181B20" stroke="rgba(248,249,250,0.14)" />
+
+          <rect x="116" y="314" width="84" height="20" rx="3" fill="#30343B" stroke="#F8F9FA" stroke-opacity="0.35" />
+          <rect x="134" y="280" width="48" height="34" rx="4" fill="#1D2025" stroke="#FF7900" stroke-width="1.6" />
+          <circle cx="158" cy="280" r="14" fill="#30343B" stroke="#FFAA40" stroke-width="2" />
+
+          <line x1="158" y1="280" x2="212" y2="150" stroke="#30343B" stroke-width="24" stroke-linecap="round" />
+          <line x1="158" y1="280" x2="212" y2="150" stroke="#F8F9FA" stroke-opacity="0.32" stroke-width="2" />
+          <line x1="168" y1="256" x2="202" y2="174" stroke="#FF7900" stroke-width="4" stroke-linecap="round" />
+
+          <circle cx="212" cy="150" r="15" fill="#101010" stroke="#FF7900" stroke-width="2.5" />
+          <circle cx="212" cy="150" r="5" fill="#FFAA40" />
+
+          <line x1="212" y1="150" x2="366" y2="188" stroke="#30343B" stroke-width="18" stroke-linecap="round" />
+          <line x1="212" y1="150" x2="366" y2="188" stroke="#F8F9FA" stroke-opacity="0.28" stroke-width="1.5" />
+          <line x1="236" y1="156" x2="342" y2="182" stroke="#FFAA40" stroke-width="3" stroke-linecap="round" />
+
+          <circle cx="366" cy="188" r="10" fill="#101010" stroke="#F8F9FA" stroke-opacity="0.6" stroke-width="1.8" />
+          <rect x="357" y="198" width="18" height="16" rx="2" fill="#30343B" stroke="#FF7900" stroke-width="1.5" />
+          <path d="M 358 214 L 351 236 L 358 238" fill="none" stroke="#F8F9FA" stroke-width="3" stroke-linecap="round" />
+          <path d="M 374 214 L 381 236 L 374 238" fill="none" stroke="#F8F9FA" stroke-width="3" stroke-linecap="round" />
+
+          <path
+            d="M 366 238 C 366 198, 452 198, 488 260"
+            fill="none"
+            stroke="#FF7900"
+            stroke-width="2"
+            stroke-dasharray="5 5"
+          />
+          <polygon points="490,264 481,257 491,252" fill="#FF7900" />
+
+          <g>
+            <rect
+              x="294"
+              y="302"
+              width="62"
+              height="32"
+              rx="4"
+              fill="#F8F9FA"
+              stroke="#FF7900"
+              stroke-width="2"
+            />
+            <line x1="325" y1="302" x2="325" y2="334" stroke="#FF7900" stroke-width="2" />
+            <text x="278" y="356" fill="#F8F9FA" font-family="monospace" font-size="11" font-weight="600">
+              WRAPPED SOAP
+            </text>
+          </g>
+
+          <g>
+            <rect
+              x="394"
+              y="264"
+              width="34"
+              height="70"
+              rx="6"
+              fill="#30343B"
+              stroke="#FFAA40"
+              stroke-width="2"
+            />
+            <rect x="403" y="250" width="16" height="14" rx="2" fill="#FF7900" />
+            <rect x="398" y="284" width="26" height="26" fill="#F8F9FA" opacity="0.9" />
+            <text x="376" y="356" fill="#F8F9FA" font-family="monospace" font-size="11" font-weight="600">
+              SEALED BOTTLE
+            </text>
+          </g>
+
+          <g>
+            <polygon points="468,266 566,266 580,280 482,280" fill="#2A2018" stroke="#C94C00" stroke-width="1.5" />
+            <rect
+              x="468"
+              y="280"
+              width="112"
+              height="54"
+              fill="#3D2B1F"
+              stroke="#FF7900"
+              stroke-width="2"
+            />
+            <polygon points="468,280 450,264 468,266" fill="#593B26" stroke="#FFAA40" stroke-width="1.2" />
+            <polygon points="580,280 598,264 566,266" fill="#593B26" stroke="#FFAA40" stroke-width="1.2" />
+            <text x="494" y="312" fill="#FFAA40" font-family="monospace" font-size="11" font-weight="700">
+              OPEN BOX
+            </text>
+          </g>
+
+          <text x="108" y="356" fill="#FFAA40" font-family="monospace" font-size="11" font-weight="600">
+            STATIONARY ARM
+          </text>
+        </svg>
+      </div>
+      <figcaption class="schematic-caption">{hero.illustrationLabel}</figcaption>
+    </figure>
+  </div>
+
+  <div class="hero-facts-bar">
+    <div class="container hero-facts-grid">
+      {
+        hero.facts.map((fact) => (
+          <div class="fact-cell">
+            <dt class="fact-label">{fact.label}</dt>
+            <dd class="fact-value">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    background-color: var(--carbon-black);
+    padding-top: clamp(2.75rem, 5.5vw, 4.75rem);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(2rem, 4vw, 3.25rem);
+    align-items: center;
+    padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  }
+
+  .hero-brand-strip {
+    margin-bottom: 1.15rem;
+  }
+
+  .hero-headline {
+    margin: 0 0 1.2rem;
+    font-size: clamp(2.1rem, 3.85vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.09;
+    letter-spacing: -0.028em;
+    color: var(--titanium-white);
+  }
+
+  .hero-lead {
+    margin: 0 0 0.9rem;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--amber-orange);
+    max-width: 56ch;
+  }
+
+  .hero-body {
+    margin: 0 0 1.85rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--motion-orange);
+    font-size: 1.02rem;
+    line-height: 1.62;
+    color: var(--titanium-white);
+    max-width: 56ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .hero-brand-lockup {
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .hero-wordmark {
+    width: auto;
+    height: 40px;
+    opacity: 0.94;
+  }
+
+  .hero-visual {
+    margin: 0;
+  }
+
+  .schematic-frame {
+    border: 1px solid var(--border-dark-strong);
+    border-radius: var(--radius-md);
+    background-color: #14161a;
+    overflow: hidden;
+  }
+
+  .schematic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    background-color: var(--graphite);
+    border-bottom: 1px solid var(--border-dark);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .schematic-tag {
+    color: var(--amber-orange);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .schematic-meta {
+    color: var(--titanium-white);
+  }
+
+  .schematic-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .schematic-caption {
+    margin-top: 0.65rem;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--text-on-dark-muted);
+  }
+
+  .hero-facts-bar {
+    background-color: #15171b;
+    border-top: 1px solid var(--border-dark);
+    padding-block: 1.25rem;
+  }
+
+  .hero-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .fact-cell {
+    margin: 0;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--motion-orange);
+  }
+
+  .fact-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--amber-orange);
+    margin-bottom: 0.2rem;
+  }
+
+  .fact-value {
+    margin: 0;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--titanium-white);
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-facts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero-facts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
