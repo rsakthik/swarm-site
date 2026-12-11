@@ -59,7 +59,24 @@ export interface SiteContent {
     supportingBody: string;
     primaryCtaLabel: string;
     secondaryCtaLabel: string;
-    illustrationLabel: string;
+    visuals: {
+      mvp: {
+        tabLabel: string;
+        tag: string;
+        meta: string;
+        imagePath: string;
+        imageAlt: string;
+        caption: string;
+      };
+      expansion: {
+        tabLabel: string;
+        tag: string;
+        meta: string;
+        imagePath: string;
+        imageAlt: string;
+        caption: string;
+      };
+    };
     facts: { label: string; value: string }[];
   };
   problemAndGap: {
@@ -225,8 +242,28 @@ export const siteContent: SiteContent = {
       'SW.ARM introduces a hardware-agnostic software and vision layer that connects plain-English production jobs to existing robotic arms and peripherals—bringing repeatable kitting, tending, and packing to SMBs without factory integrators.',
     primaryCtaLabel: 'Discuss the opportunity',
     secondaryCtaLabel: 'Explore the approach',
-    illustrationLabel:
-      'Conceptual workstation illustration — one stationary arm with vision checking a wrapped soap, sealed bottle, and open box. Not deployed commercial hardware.',
+    visuals: {
+      mvp: {
+        tabLabel: 'MVP Concept · 1 Arm',
+        tag: 'CONCEPTUAL MVP WORKCELL',
+        meta: '1 ARM · VISION · 2 ITEMS · 1 BOX',
+        imagePath: '/brand/hero-mvp-workcell.jpg',
+        imageAlt:
+          'Conceptual 3D workstation illustration showing one unbranded tabletop robotic arm, overhead verification camera, plain wrapped soap, unbranded glass perfume bottle, and open cardboard box.',
+        caption:
+          'Conceptual MVP illustration — generic desktop arm, overhead vision camera, wrapped soap, bottle, and open box. Not deployed commercial hardware.',
+      },
+      expansion: {
+        tabLabel: 'Future Expansion · Swarm + Conveyor',
+        tag: 'CONCEPTUAL FUTURE EXPANSION',
+        meta: '2 ARMS · CONVEYOR · BULK TRAYS',
+        imagePath: '/brand/hero-expansion-conveyor.jpg',
+        imageAlt:
+          'Conceptual 3D workstation illustration showing two unbranded tabletop robotic arms working in tandem along a conveyor belt with bulk trays of wrapped soaps, round glass perfume bottles, and moving open cardboard boxes.',
+        caption:
+          'Conceptual future expansion — tandem multi-arm conveyor cell picking from bulk soap and perfume bottle trays. Roadmap vision, not current MVP.',
+      },
+    },
     facts: [
       { label: 'Core Product', value: 'Hardware-agnostic software + vision' },
       { label: 'Target Segment', value: 'SMBs, makers & co-packers' },
