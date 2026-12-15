@@ -227,9 +227,9 @@ export const siteContent: SiteContent = {
   },
   navigation: [
     { label: 'Gap', href: '#problem-gap' },
-    { label: 'Market', href: '#market-value' },
-    { label: 'Applications', href: '#applications' },
     { label: 'How It Works', href: '#workflow' },
+    { label: 'Applications', href: '#applications' },
+    { label: 'Market', href: '#market-value' },
     { label: 'Feasibility', href: '#feasibility' },
     { label: 'Business & Trust', href: '#business-trust' },
   ],
@@ -361,7 +361,7 @@ export const siteContent: SiteContent = {
     },
   },
   marketValue: {
-    eyebrow: '02 · Market Value',
+    eyebrow: '04 · Market Value',
     heading: 'An SMB hardware and kitting ecosystem waiting on a software brain',
     intro:
       'SW.ARM deliberately targets the underserved small-business, kitting, and desktop-cell segment—not heavy factory lines.',
@@ -428,7 +428,7 @@ export const siteContent: SiteContent = {
     ],
   },
   workflow: {
-    eyebrow: '04 · How SW.ARM Works',
+    eyebrow: '02 · How SW.ARM Works',
     heading:
       'Two-Phase Approach: Software Feasibility with Policy Checks, Then Deterministic Hardware Execution',
     phaseSummaries: [
@@ -625,7 +625,8 @@ export const siteContent: SiteContent = {
         status: 'current',
         statusLabel: 'Current Focus',
         title: 'Simulation-first single-arm prototype',
-        description: 'Complete soap + bottle packing, failure states, OpenCV vision localization, and operator UI.',
+        description:
+          'Complete soap + bottle packing, failure states, OpenCV baseline localization (replacing simulator ground truth), and operator UI.',
       },
       {
         stage: '02',
@@ -633,21 +634,23 @@ export const siteContent: SiteContent = {
         statusLabel: 'Next',
         title: 'First qualified physical workstation',
         description:
-          'Test and qualify one reference arm/gripper adapter in a physical cell (calibration, friction, grasp reliability, and hardware safety stops).',
+          'Qualify one reference arm/gripper adapter on a physical bench, pairing edge Physical AI vision inference (lighting and glass reflections) with hardware safety stops.',
       },
       {
         stage: '03',
         status: 'upcoming',
         statusLabel: 'Pilot',
         title: 'Supervised SMB pilot',
-        description: 'Run a narrow small-business packing workflow under human supervision to measure real cycle reliability.',
+        description:
+          'Run a narrow small-business packing workflow under human supervision with closed-loop edge vision verification and Responsible AI execution audit logs.',
       },
       {
         stage: '04',
         status: 'upcoming',
         statusLabel: 'Expand',
         title: 'Attachments & peripheral integration',
-        description: 'Add CNC-style tool-changer adapters plus conveyor, laser engraver, and labeler orchestration.',
+        description:
+          'Add CNC-style tool-changers, conveyors, laser engravers, and labelers—combining visual QC inference with expanded Responsible AI safety policies for active tools.',
       },
       {
         stage: '05',
@@ -655,7 +658,7 @@ export const siteContent: SiteContent = {
         statusLabel: 'Swarm',
         title: 'Multi-arm swarm & qualified hardware ecosystem',
         description:
-          'Test and qualify additional robot brands, grippers, and peripherals against SW.ARM’s hardware-agnostic adapter standard, running them in tandem.',
+          'Coordinate multi-camera edge inference across multiple robot brands and peripherals under unified Responsible AI capability and policy governance.',
       },
     ],
   },
