@@ -1,4 +1,6 @@
-# Before changing this site
+# Do not edit this branch
+
+`gh-pages` is the published output. Make every change on the `main` branch of this repository, following its `AGENTS.md`, then publish from there.
 
 This repository is public. Do not add private plans, unreleased prices, customer details or keys.
 
