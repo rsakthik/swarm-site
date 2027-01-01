@@ -1,0 +1,157 @@
+---
+import { siteContent } from '../config/siteContent';
+
+const { businessAndTrust } = siteContent;
+---
+
+<section id="business-trust" class="band-dark">
+  <div class="container">
+    <p class="eyebrow">{businessAndTrust.eyebrow}</p>
+    <h2 class="section-heading">{businessAndTrust.heading}</h2>
+    <p class="section-intro">{businessAndTrust.intro}</p>
+
+    <div class="model-grid">
+      {
+        businessAndTrust.modelBlocks.map((block) => (
+          <article class="model-card">
+            <span class="pill pill-graphite">{block.label}</span>
+            <h3 class="model-title">{block.title}</h3>
+            <p class="model-desc">{block.description}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="trust-box">
+      <div class="trust-main">
+        <h3 class="trust-heading">{businessAndTrust.trustHeading}</h3>
+        <div class="trust-grid">
+          {
+            businessAndTrust.trustPillars.map((pillar) => (
+              <div class="trust-cell">
+                <h4>{pillar.title}</h4>
+                <p>{pillar.detail}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <aside class="nonclaims-panel">
+        <span class="pill pill-orange">Scope Limits</span>
+        <h4 class="nonclaims-heading">{businessAndTrust.nonClaimsHeading}</h4>
+        <ul class="nonclaims-list">
+          {businessAndTrust.nonClaims.map((item) => <li>{item}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .model-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 1.35rem;
+    border-radius: var(--radius-md);
+    background-color: #16181d;
+    border: 1px solid var(--border-dark);
+  }
+
+  .model-title {
+    margin: 0.15rem 0 0;
+    font-size: 1.08rem;
+    color: var(--titanium-white);
+  }
+
+  .model-desc {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--text-on-dark-muted);
+    line-height: 1.55;
+  }
+
+  .trust-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 1.5rem;
+    padding: 1.65rem;
+    border-radius: var(--radius-md);
+    background-color: #16181d;
+    border: 1px solid var(--border-dark-strong);
+  }
+
+  .trust-heading {
+    margin: 0 0 1.15rem;
+    font-size: 1.2rem;
+    color: var(--titanium-white);
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+
+  .trust-cell {
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--motion-orange);
+  }
+
+  .trust-cell:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .trust-cell h4 {
+    margin: 0 0 0.25rem;
+    font-size: 0.98rem;
+    color: var(--titanium-white);
+  }
+
+  .trust-cell p {
+    margin: 0;
+    font-size: 0.89rem;
+    color: var(--text-on-dark-muted);
+    line-height: 1.48;
+  }
+
+  .nonclaims-panel {
+    padding: 1.25rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--graphite);
+    border: 1px solid var(--border-dark);
+  }
+
+  .nonclaims-heading {
+    margin: 0.85rem 0 0.7rem;
+    font-size: 1.05rem;
+    color: var(--titanium-white);
+  }
+
+  .nonclaims-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.89rem;
+    color: var(--titanium-white);
+    line-height: 1.48;
+  }
+
+  @media (max-width: 920px) {
+    .model-grid,
+    .trust-box,
+    .trust-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

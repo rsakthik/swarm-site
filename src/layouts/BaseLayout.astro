@@ -1,0 +1,64 @@
+---
+import { siteContent } from '../config/siteContent';
+import { assetUrl } from '../utils/url';
+import '@fontsource/sora/400.css';
+import '@fontsource/sora/500.css';
+import '@fontsource/sora/600.css';
+import '@fontsource/sora/700.css';
+import '@fontsource/sora/800.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = siteContent.meta.title,
+  description = siteContent.meta.description,
+} = Astro.props;
+
+const canonicalUrl = siteContent.meta.siteUrl
+  ? new URL(Astro.url.pathname, siteContent.meta.siteUrl).toString()
+  : null;
+const ogImagePath = assetUrl(siteContent.meta.ogImagePath);
+const ogImageUrl = siteContent.meta.siteUrl
+  ? new URL(ogImagePath, siteContent.meta.siteUrl).toString()
+  : ogImagePath;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#101010" />
+
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Favicons & App Icons (derived from approved SW.ARM arm icon) -->
+    <link rel="icon" href={assetUrl('/favicon.ico')} sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href={assetUrl('/favicon-32x32.png')} />
+    <link rel="icon" type="image/png" sizes="16x16" href={assetUrl('/favicon-16x16.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={assetUrl('/apple-touch-icon.png')} />
+    <link rel="manifest" href={assetUrl('/icons/site.webmanifest')} />
+
+    <!-- Social Preview Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <slot />
+  </body>
+</html>

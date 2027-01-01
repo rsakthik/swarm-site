@@ -1,0 +1,79 @@
+---
+import { siteContent } from '../config/siteContent';
+
+const { commercialApplications } = siteContent;
+---
+
+<section id="applications" class="band-graphite">
+  <div class="container">
+    <p class="eyebrow">{commercialApplications.eyebrow}</p>
+    <h2 class="section-heading">{commercialApplications.heading}</h2>
+    <p class="section-intro">{commercialApplications.intro}</p>
+
+    <div class="apps-grid">
+      {
+        commercialApplications.applications.map((app) => (
+          <article class="app-row">
+            <div class="app-meta">
+              <span class="pill pill-orange">{app.tag}</span>
+              <h3 class="app-title">{app.title}</h3>
+              <p class="app-setup">{app.setup}</p>
+            </div>
+            <p class="app-outcome">{app.outcome}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .app-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.4rem;
+    border-radius: var(--radius-md);
+    background-color: var(--carbon-black);
+    border: 1px solid var(--border-dark-strong);
+  }
+
+  .app-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .app-title {
+    margin: 0.2rem 0 0;
+    font-size: 1.12rem;
+    color: var(--titanium-white);
+  }
+
+  .app-setup {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--amber-orange);
+  }
+
+  .app-outcome {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text-on-dark-muted);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 900px) {
+    .apps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,238 @@
+---
+import { siteContent } from '../config/siteContent';
+import { assetUrl } from '../utils/url';
+
+const { hero } = siteContent;
+const { mvp } = hero.visuals;
+---
+
+<section id="top" class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-brand-strip">
+        <span class="pill pill-graphite">{hero.eyebrow}</span>
+      </div>
+
+      <h1 class="hero-headline">{hero.headline}</h1>
+
+      <p class="hero-lead">{hero.supportingLead}</p>
+      <p class="hero-body">{hero.supportingBody}</p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">{hero.primaryCtaLabel}</a>
+        <a href="#problem-gap" class="btn btn-secondary-dark">{hero.secondaryCtaLabel}</a>
+      </div>
+    </div>
+
+    <figure class="hero-visual">
+      <div class="schematic-frame">
+        <div class="schematic-header">
+          <span class="schematic-tag" id="hero-visual-tag">{mvp.tag}</span>
+          <span class="schematic-meta" id="hero-visual-meta">{mvp.meta}</span>
+        </div>
+
+        <div class="hero-render-stage">
+          <img
+            id="hero-img-mvp"
+            src={assetUrl(mvp.imagePath)}
+            alt={mvp.imageAlt}
+            width="1200"
+            height="800"
+            class="hero-render-img"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+      <figcaption class="schematic-caption" id="hero-visual-caption">{mvp.caption}</figcaption>
+    </figure>
+  </div>
+
+  <div class="hero-facts-bar">
+    <div class="container hero-facts-grid">
+      {
+        hero.facts.map((fact) => (
+          <div class="fact-cell">
+            <dt class="fact-label">{fact.label}</dt>
+            <dd class="fact-value">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    background-color: var(--carbon-black);
+    padding-top: clamp(2.75rem, 5.5vw, 4.75rem);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: clamp(2rem, 4vw, 3.25rem);
+    align-items: center;
+    padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  }
+
+  .hero-brand-strip {
+    margin-bottom: 1.15rem;
+  }
+
+  .hero-headline {
+    margin: 0 0 1.2rem;
+    font-size: clamp(2.1rem, 3.85vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.09;
+    letter-spacing: -0.028em;
+    color: var(--titanium-white);
+  }
+
+  .hero-lead {
+    margin: 0 0 0.9rem;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--amber-orange);
+    max-width: 56ch;
+  }
+
+  .hero-body {
+    margin: 0 0 1.85rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--motion-orange);
+    font-size: 1.02rem;
+    line-height: 1.62;
+    color: var(--titanium-white);
+    max-width: 56ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .hero-visual {
+    margin: 0;
+  }
+
+  .schematic-frame {
+    border: 1px solid var(--border-dark-strong);
+    border-radius: var(--radius-md);
+    background-color: #14161a;
+    overflow: hidden;
+  }
+
+  .schematic-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.62rem 1rem;
+    background-color: var(--graphite);
+    border-bottom: 1px solid var(--border-dark);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .schematic-tag {
+    color: var(--amber-orange);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .schematic-meta {
+    color: var(--titanium-white);
+  }
+
+  .hero-render-stage {
+    background-color: #101010;
+  }
+
+  .hero-render-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .schematic-caption {
+    margin-top: 0.65rem;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--text-on-dark-muted);
+  }
+
+  .hero-facts-bar {
+    background-color: #15171b;
+    border-top: 1px solid var(--border-dark);
+    padding-block: 1.25rem;
+  }
+
+  .hero-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .fact-cell {
+    margin: 0;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--motion-orange);
+  }
+
+  .fact-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--amber-orange);
+    margin-bottom: 0.2rem;
+  }
+
+  .fact-value {
+    margin: 0;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--titanium-white);
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-facts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero-section {
+      padding-top: 1.75rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.75rem, 7vw, 2.15rem);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-body {
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-facts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
