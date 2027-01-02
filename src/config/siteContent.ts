@@ -626,7 +626,7 @@ export const siteContent: SiteContent = {
         statusLabel: 'Next',
         title: 'First qualified physical workstation',
         description:
-          'Qualify one reference arm/gripper adapter on a physical bench, pairing edge Physical AI vision inference (lighting and glass reflections) with hardware safety stops.',
+          'Qualify one reference arm/gripper adapter on a physical bench, pairing on-device camera vision (lighting and glass reflections) with hardware safety stops.',
       },
       {
         stage: '03',
