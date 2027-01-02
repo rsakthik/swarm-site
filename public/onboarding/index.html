@@ -229,7 +229,7 @@ const short=a=>a.n.replace('UFACTORY ',''),pair=p=>p&&p.start?(p.near?[p.near,p.
 function use4(k,a,p){
  if(k==='count'&&p.now!=null){const n=Math.max(p.later,p.now),x=n/a.day;return [x,`~${a.day} a day`,x>1?`Our estimate is about ${a.day} a day, so ${n} would be too many for one arm.`:`Our estimate is about ${a.day} a day. ${n} would use ${Math.round(x*100)}% of that.`,.6];}
  if(k==='weight'&&p.g!=null){const x=p.g/(a.kg*1000);return [x,kgs(a.kg),x>1?`Lifts up to ${kgs(a.kg)}, which is too little for your ${kgs(p.g/1000)} item.`:`Lifts up to ${kgs(a.kg)}. Your heaviest item is ${kgs(p.g/1000)}.`,.6];}
- if(k==='table'&&p.known){const x=p.need/a.reach;return [x,cms(a.reach),x>1?`Reaches ${cms(a.reach)}, but the far corner is ${cms(p.need)} away.`:`Reaches ${cms(a.reach)}. The far corner is ${cms(p.need)} away${x>.9?', so it only just covers it':''}.`,.9];}
+ if(k==='table'&&p.known){const x=p.span/a.reach;return [x,cms(a.reach),x>1?`Reaches ${cms(a.reach)}, but the far corner is ${cms(p.span)} away.`:`Reaches ${cms(a.reach)}. The far corner is ${cms(p.span)} away${x>.9?', so it only just covers it':''}.`,.9];}
  if(k==='budget'&&p.budget!=null){const d=a.price-p.budget;return [a.price/p.budget,`~${usd(a.price)}`,d>0?`About ${usd(d)} over your budget.`:`Leaves about ${usd(-d)} for a stand, safety items and shipping.`,1];}
  return null;}
 function cmp(k){const p=S.res,all=pair(p);if(!all.length||S.edit===k)return '';
@@ -273,21 +273,33 @@ function put(k,v){v=String(v).trim().slice(0,90);if(v&&S.f[k]!==v){S.f[k]=v;flas
 // Tidy what was said before reading it: "1,000 g", "0,5 kg", "5 ft x 24 in", "50 a day now, 600 a week later".
 const UW='kilograms?|kilos?|kg|grams?|g|ounces?|oz|pounds?|lbs?',US_='centimet(?:er|re)s?|met(?:er|re)s?|cm|mm|m|inches|inch|in|feet|foot|ft',PD={day:1,week:5,month:21,hour:1/8};
 function norm(t){
- t=t.replace(/(\d)\s*(?:"|”|″)/g,'$1 in').replace(/(\d)\s*(?:'|’|′)(?!\w)/g,'$1 ft');
- t=t.replace(new RegExp(`\\b\\d{1,3}(?:,\\d{3})+(?=(?:\\.\\d+)?\\s*(?:${UW}|${US_}|x|×|by)\\b)`,'gi'),x=>x.replace(/,/g,''));
- t=t.replace(new RegExp(`\\b(\\d+),(\\d{1,2})(?=\\s*(?:${UW}|${US_})\\b)`,'gi'),'$1.$2');
- t=t.replace(/(\d[\d.]*)\s*(?:feet|foot|ft)\s*(?:and\s+)?(\d[\d.]*)\s*(?:inches|inch|in)\b(?!\s*(?:wide|deep|long|high|tall)\b)/gi,(m,a,b)=>num(a*12+ +b,1)+' in');
- const one1=`(\\d[\\d.]*)\\s*(${US_})\\b`,gap='(\\s*(?:wide|long|deep|high|tall|across)?\\s*(?:x|×|by|and|,)\\s*)';
- t=t.replace(new RegExp(`${one1}${gap}${one1}(?:${gap}${one1})?`,'gi'),(m,a,u,g,b,v,h,c,w)=>{const k=[u,v,w].filter(Boolean),z=k.at(-1);return k.every(x=>C[one(x)]===C[one(z)])?m:[a,b,c].slice(0,k.length).map((n,i)=>num(n*C[one(k[i])]/C[one(z)],1)).join(' x ')+' '+z;});
+ const sub=(re,f)=>{t=t.replace(new RegExp(re,'gi'),f);},U=`(?:${UW}|${US_})\\b`,X='(?:x|×|by)\\b';
+ t=t.replace(/(\d)\s*(?:"|”|″)/g,'$1 in').replace(/(\d)\s*(?:'|’|′)(?!\w)/g,'$1 ft').replace(/(\d)(?=[½¼¾])/g,'$1 ').replace(/½/g,'1/2').replace(/¼/g,'1/4').replace(/¾/g,'3/4');
+ t=t.replace(/(^|[^\d.])\.(?=\d)/g,'$10.').replace(/(?<![\d,.])0,(?=\d)/g,'0.');
+ sub(`(?<![\\d,.])\\d{1,3}(?:,\\d{3})+(?=(?:\\.\\d+)?\\s*(?:${U}|${X}))`,x=>x.replace(/,/g,''));
+ sub('(?<![\\d,.])([1-9]\\d{0,2})\\.(\\d{3})(?=\\s*(?:g|grams?|mm)\\b)','$1$2');
+ sub(`(?<![\\d,.])(\\d+),(\\d{1,2})(?=\\s*(?:${U}|${X}))`,'$1.$2');
+ sub(`(?<![\\d,./])(?:(\\d+)[\\s-]+)?(\\d)/(\\d{1,2})(?=\\s*(?:${U}|${X}))`,(m,a,b,c)=>+c?num(+(a||0)+b/c,3):m);
+ // Sizes: "5 ft 6 in" is one length, then every side goes into the smallest unit that was used.
+ t=t.replace(/(\d[\d.]*)\s*(?:feet|foot|ft)\s*(?:and\s+)?(\d[\d.]*)\s*(?:inches|inch|in)\b/gi,(m,a,b)=>+b<12?num(a*12+ +b,2)+' in':m);
+ const len=`(\\d[\\d.]*)\\s*(${US_})\\b`,side='(?:wide|long|deep|high|tall|across)',gap=`(?:\\s*${side}?\\s*(?:x|×|\\bby\\b|\\band\\b|,)\\s*|\\s+(?:${side}\\s+)?)`;
+ sub(`${len}${gap}${len}(?:${gap}${len})?`,(m,a,u,b,v,c,w)=>{const k=[u,v,w].filter(Boolean),z=k.reduce((p,q)=>C[one(q)]<C[one(p)]?q:p);return [a,b,c].slice(0,k.length).map((n,i)=>num(n*C[one(k[i])]/C[one(z)],2)).join(' x ')+' '+z;});
+ // Counts: every rate goes into the period of the first one.
+ t=t.replace(/\b(?:(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)[\s-]+)+(?=(?:(?:boxes|units|pieces|items)\s+)?(?:(?:a|an|per|each|every)\s+(?:day|week|month|hour)|daily|weekly|monthly|hourly)\b)/gi,digits);
+ const thing='((?:\\s*(?:boxes|units|pieces|items))?)';
+ sub(`(\\d)${thing}\\s*(daily|weekly|monthly|hourly)\\b`,(m,a,b,c)=>a+b+' a '+{d:'day',w:'week',m:'month',h:'hour'}[c[0].toLowerCase()]);
+ sub(`(\\d)${thing}\\s*/\\s*(day|week|month|hour)\\b`,'$1$2 a $3');
+ sub(`(\\d)${thing}\\s+(now|later|today|eventually)\\s+(a|an|per|each|every)\\s+(day|week|month|hour)\\b`,'$1$2 $4 $5 $3');
  const per=[...t.matchAll(/(\d[\d,]*)(\s*(?:boxes|units|pieces|items)?\s*(?:a|an|per|each|every)\s*)(day|week|month|hour)\b/gi)];
- if(per.length>1){const base1=per[0][3].toLowerCase();for(const p of per.slice(1).reverse()){const u=p[3].toLowerCase();if(u===base1)continue;const n=Math.ceil(p[1].replace(/,/g,'')/PD[u]*PD[base1]-1e-9);t=t.slice(0,p.index)+n+p[2].replace(/\ban\b/i,'a')+base1+t.slice(p.index+p[0].length);}}
+ if(per.length>1){const b=per[0][3].toLowerCase();for(const p of per.slice(1).reverse()){const u=p[3].toLowerCase();if(u===b)continue;const n=Math.ceil(p[1].replace(/,/g,'')/PD[u]*PD[b]-1e-9);t=t.slice(0,p.index)+n+p[2].replace(/\ban\b/i,'a')+b+t.slice(p.index+p[0].length);}}
  return t;}
 // Keeps every item when one message gives several weights, such as "soap 200 g and a bottle 5 kg".
 const DULL=/^(a|an|the|and|is|are|was|of|about|around|roughly|approximately|maybe|some|at|to|it|its|my|our|one|each|with|pack|packs|packing|put|have|has|i|we|weigh|weighs|weighing|weight|heavy|under|over|up|less|more|than|kind|in|into|box|boxes|plus|but|also|not|very)$/i;
 function items(t){const m=[...t.matchAll(WR)];if(m.length<2)return m.length?m[0][0]:'';const used=[];let at=0;
- return cap1(m.map((x,i)=>{const w=q=>(q.match(/[a-z]+/gi)||[]).filter(y=>!DULL.test(y)),b=w(t.slice(at,x.index)).at(-1),a=w(t.slice(x.index+x[0].length,m[i+1]?.index))[0],n=[b,a].find(y=>y&&!used.includes(y.toLowerCase()))||`item ${i+1}`;at=x.index+x[0].length;used.push(n.toLowerCase());return n.toLowerCase()+' '+x[0];}).join(', ')).slice(0,90);}
+ const all=m.map((x,i)=>{const w=q=>(q.match(/[a-z]+/gi)||[]).filter(y=>!DULL.test(y)),b=w(t.slice(at,x.index)).at(-1),a=w(t.slice(x.index+x[0].length,m[i+1]?.index))[0],n=[b,a].find(y=>y&&!used.includes(y.toLowerCase()))||`item ${i+1}`;at=x.index+x[0].length;used.push(n.toLowerCase());return [n.toLowerCase().slice(0,30)+' '+x[0],x[1]*G[one(x[2])]];}),line=cap1(all.map(x=>x[0]).join(', '));if(line.length<=90)return line;
+ const top=[...all].sort((a,b)=>b[1]-a[1]);let k=1;while(k<top.length&&top.slice(0,k+1).map(x=>x[0]).join(', ').length<70)k++;return cap1(top.slice(0,k).map(x=>x[0]).join(', '))+` and ${all.length-k} lighter`;}
 // Work SW.ARM refuses, at any point in the conversation. A glue gun or a bath bomb is fine.
-const BAD=/(?<!\b(?:glue|heat|spray|nail|staple|massage|bath)\s)\b(gun|firearm|weapon|ammo|ammunition|bomb|explosive|bullet|grenade|rifle|pistol|missile)s?\b/i,REFUSE="Sorry, SW.ARM can't help with that kind of work. If you have a different job in mind, tell me about it.";
+const BAD=/(?<!\b(?:glue|glueing|gluing|heat|spray|paint|nail|staple|massage|caulk|caulking|soldering|grease|rivet|water|toy|nerf|label|labeling|price|pricing|tape|melt|bath|shower|seed|cocoa|chocolate)[\s-]+)\b(?:(?:hand|shot|machine)?gun|gunpowder|firearm|weapon|weaponry|ammo|ammunition|munition|bomb|explosive|dynamite|detonator|bullet(?![\s-]+(?:journal|point|blender))|grenade|rifle|pistol|revolver|missile|warhead|torpedo(?:es)?|land[\s-]?mine|(?:artillery|mortar)\s+shell)s?\b/i,REFUSE="Sorry, SW.ARM can't help with that kind of work. If you have a different job in mind, tell me about it.";
 function refuse(t){if(!BAD.test(t))return false;S.stop=true;S.ok='';S.res=null;S.pick='';S.step=0;S.fixk='';S.big=false;tell(REFUSE);return true;}
 // A few patterns, plus the answer to the question asked.
 // ---- Changes said in the chat, such as "the budget is less than 4000" or "make the table 60x48". ----
@@ -310,7 +322,7 @@ function value(k,t){
  if(k==='budget'){if(!n.length)return '';const m=[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(k\b|thousand\b|grand\b)?/gi)],end=m.at(-1)[2],v=m.map(x=>+x[1].replace(/,/g,'')*(x[2]||(end&&+x[1].replace(/,/g,'')<1000)?1000:1));return v.length>1&&/\d\s*(k|thousand)?\s*(to|-|–|and)\s*\$?\d/i.test(t)?`${usd(v[0])} to ${usd(v[1])}`:q+usd(v.at(-1));}
  if(k==='table'||k==='box'){t=sizes(t);if(!n.length){const b=bare(t);return /\b(small|large|big|bigger|smaller|shoebox|tiny|huge|long|workbench|desk)\b/i.test(b)&&b.length>3?cap1(b):'';}
   const m=[...t.matchAll(SR)].filter(x=>!/^in$/i.test(x[2])||/^\s*(?:$|[^a-z\s]|deep|wide|long|high|tall|x|by|and|now|please)/i.test(t.slice(x.index+x[0].length))),d=t.match(/\d[\d.]*(?:\s*(?:x|×|by)\s*\d[\d.]*)+/gi),l=t.match(/\d[\d.]*/g),u=m.length?m.at(-1)[2]:S.u.s,b=d?d.at(-1).match(/\d[\d.]*/g):l;const v=b.slice(0,3).join(' x ')+' '+(m.length?u.toLowerCase():u),old=(S.f.table||'').replace(/^.* area of a (.*) table$/,'$1');return k==='table'&&/\b(part|portion|area|section|corner|mark(ed)?)\b/i.test(t)&&old.length<50&&/\d\s*(x|×|by|to)\s*\d/i.test(old)&&bigger(old,v)?`${v} area of a ${old} table`:v;}
- if(k==='weight'){if(!n.length)return '';let m=[...t.matchAll(WR)],v=m.length?m.at(-1)[0]:n.at(-1)+' '+S.u.w;const old=S.f.weight||'',parts=old.split(/,\s*/),low=t.toLowerCase();if(m.length>1)return cap1(bare(t));
+ if(k==='weight'){if(!n.length)return '';let m=[...t.matchAll(WR)],v=m.length?m.at(-1)[0]:n.at(-1)+' '+S.u.w;const old=S.f.weight||'',parts=old.split(/,\s*/),low=t.toLowerCase();if(m.length>1)return bare(t).length>90?items(t):cap1(bare(t));
   const i=parts.length>1?parts.findIndex(x=>{const w=x.match(/^[a-z]+/i);return w&&w[0].length>2&&new RegExp('\\b'+w[0].toLowerCase()).test(low);}):-1;
   if(i>=0){const w=parts[i].match(/^[a-z]+/i)[0];parts[i]=w+' '+(q?q.toLowerCase():'')+v;return parts.join(', ');}return q+v;}
  if(k==='count'){t=t.replace(/\b(in|within|after)\s+\d+\s*(days|weeks|months|years?)\b/gi,'later');const m=t.match(NUM);if(!m)return '';const per=x=>(x.match(/\b(week|month|hour|day)\b/i)||['day'])[0].toLowerCase(),p=per(t),old=S.f.count||'',on=(old.match(NUM)||[]),un='a'+(p==='hour'?'n ':' ')+p,grow=/\b(later|grow|future|next year|eventually)\b/i.test(t);
@@ -335,7 +347,7 @@ function amend(t,quiet){
 // ---- Limits. If the job is beyond the largest arm, say so straight away and offer a way forward. ----
 const TOP=()=>ARMS.at(-1),metric=()=>S.u.s==='cm';
 const BIG={much:"One thing to know: your table is too big for one arm to reach across.",max:()=>metric()?'The largest area these arms can cover is about 100 by 65 centimeters.':'The largest area these arms can cover is about 40 by 25 inches.',ask:"You don't need a new table. You could mark off part of this one, and the arm would only work there. Would that suit you?",whole:"Okay, I'll keep the whole table on your list, but no single arm here can cover it.",heavy:()=>S.u.w==='g'?'None of these arms can lift something that heavy. The strongest one lifts about 4.4 kilograms.':'None of these arms can lift something that heavy. The strongest one lifts about 9.7 pounds.',many:"That's more than one arm here can do in a day. Our estimate is about 480 a day for one arm.",box:'One thing to know: that box is too big for the area where the arm would work.',later:'One thing to know: your later count is more than one arm here can do in a day.',redo:'If that can change, tell me and I can check again.'};
-const limit=k=>{const p=check(),b=TOP();return k==='table'&&p.known&&p.need>b.reach?'big':k==='weight'&&p.g>b.kg*1000?BIG.heavy():k==='count'&&p.now>b.day?BIG.many:(k==='box'||k==='table')&&p.boxBig?BIG.box:'';};
+const limit=k=>{const p=check(),b=TOP();return k==='table'&&p.known&&p.span>b.reach?'big':k==='weight'&&p.g>b.kg*1000?BIG.heavy():k==='count'&&p.now>b.day?BIG.many:(k==='box'||k==='table')&&p.boxBig?BIG.box:'';};
 // A work area each suitable arm can cover, cheapest arm first.
 const areas=()=>{const p=check(),cm=metric(),k=cm?1:2.54;return ARMS.filter(a=>(p.g==null||a.kg*1000>=p.g)&&a.day>=(p.now??0)).map(a=>(cm?{44:[50,35],70:[85,55],85:[100,65]}:{44:[20,14],70:[32,22],85:[40,25]})[a.reach]).map(([l,w])=>[l,Math.min(w,Math.floor(p.W/k))]).filter(([l,w])=>l*k<=p.L).map(([l,w])=>`Yes, mark off ${l} x ${w} ${cm?'cm':'in'}`);};
 // The full table behind a marked-off area, in cm.
@@ -357,7 +369,7 @@ function script(t){
   return tell("I didn't catch which line to change. Try something like: the budget is 4,000 dollars.");}
  const q=row(S.ask)&&!S.f[S.ask]?row(S.ask):miss(),had=Object.keys(S.f).length,first=!had,hit={};let off=false;
  let r=t.match(/\b\d+(\.\d+)?\s*(kg|kilos?|g|grams?|oz|ounces?|lbs?|pounds?)\b/i);if(r)hit.weight=items(t);
- r=t.match(/\b\d[\d,]*\s*(boxes|units|pieces|items)?\s*(a|per|each)\s*(day|week|month|hour)\b|\b\d[\d,]*\s*(boxes|units|pieces)\b/i);if(r)hit.count=r[0];
+ r=t.match(/\b\d[\d,]*\s*(boxes|units|pieces|items)?\s*(an?|per|each|every)\s*(day|week|month|hour)\b|\b\d[\d,]*\s*(boxes|units|pieces)\b/i);if(r){const z=t.slice(r.index+r[0].length),g=[...z.matchAll(/\d[\d,]*(?![\d.]*\s*(?:x|×|by|%|kilo|kg|g\b|gram|oz|ounce|lb|pound|cm|mm|m\b|met|cent|in\b|inch|ft|feet|foot|year|month|week|day))/gi)].find(x=>!/\$\s*$/.test(z.slice(0,x.index))&&(/^[^.\d]{0,40}\b(later|future|next year|eventually|soon)\b/i.test(z.slice(x.index+x[0].length))||/\b(grow\w*|later|future|next year|eventually|up|increas\w*)\b[^.\d]{0,30}$/i.test(z.slice(0,x.index))));hit.count=r[0]+(g?`, ${g[0].replace(/,$/,'')} later`:'');}
  r=t.match(/\$\s?\d[\d,]*k?/i);if(r)hit.budget=r[0];
  if(first){hit.task=/soap/i.test(t)&&/bottle/i.test(t)?'Soap and bottle in a box':t;if(hit.weight&&/soap/i.test(t)&&(t.match(WR)||[]).length<2)hit.weight='Soap '+hit.weight+(/not (very|too) heavy|light/i.test(t)?', bottle light':'');}
  else if(q){const sz=[...t.matchAll(SR)][0],to=sz&&(/table|bench|desk/i.test(t)?'table':/\bbox/i.test(t)?'box':'');if(to&&to!==q[0]&&!S.f[to]){hit[to]=sz[0];off=true;}else{const u=kind(q[0]);const ch=changes(t),oth=Object.keys(ch.hit).filter(k=>k!==q[0]&&S.f[k]&&(/\d/.test(ch.hit[k])||k==='people'));
@@ -380,21 +392,21 @@ const usd=n=>'$'+n.toLocaleString('en-US'),calm=()=>matchMedia('(prefers-reduced
 function check(f=S.f){const c=(f.count||'').replace(/,/g,''),n=(c.match(/\d+/g)||[]).map(Number),per=/(a|per|each|every)\s+week|weekly/i.test(c)?5:/(a|per|each|every)\s+month|monthly/i.test(c)?21:/(an|per|each|every)\s+hour|hourly/i.test(c)?1/8:1;
  const now=n.length?Math.ceil(n[0]/per):null,later=n.length?Math.ceil(Math.max(...n)/per):null;
  const w=[...(f.weight||'').matchAll(WR)].map(m=>m[1]*G[one(m[2])]),g=w.length?Math.max(...w):null;
- const m=[...(f.table||'').matchAll(SR)][0],d=m?m[1].match(/\d[\d.]*/g).map(x=>x*C[one(m[2])]):[],L=d.length?Math.max(...d):60,W=d.length>1?Math.min(...d.slice(0,2)):Math.min(L,40),need=Math.ceil(Math.hypot(L/2,W));
+ const m=[...(f.table||'').matchAll(SR)][0],d=m?m[1].match(/\d[\d.]*/g).map(x=>x*C[one(m[2])]):[],L=d.length?Math.max(...d):60,W=d.length>1?Math.min(...d.slice(0,2)):Math.min(L,40),span=Math.ceil(Math.hypot(L/2,W));
  const b=[...(f.budget||'').replace(/,/g,'').matchAll(/(\d[\d.]*)\s*(k\b|thousand)?/gi)].map(x=>x[1]*(x[2]?1000:1)),budget=b.length?Math.max(...b):null;
- const qb=[...(f.box||'').matchAll(SR)][0],eb=qb?qb[1].match(/\d[\d.]*/g).map(x=>x*C[one(qb[2])]):[],fb=(eb.length===1?[eb[0],eb[0]]:eb.slice(0,2)).sort((x,y)=>y-x),boxBig=fb.length>1&&(fb[0]>(d.length?L:100)||fb[1]>(d.length?W:65)||eb[2]>TOP().reach);
+ const qb=[...(f.box||'').matchAll(SR)][0],eb=qb?qb[1].match(/\d[\d.]*/g).map(x=>x*C[one(qb[2])]):[],fb=(eb.length===1?[eb[0],eb[0]]:eb.slice(0,2)).sort((x,y)=>y-x),boxBig=fb.length>1&&(fb[0]>(d.length?L:100)||fb[1]>(d.length?W:65)||eb[2]>TOP().reach),tall=eb[2]||0,need=Math.max(span,Math.ceil(tall));
  const lift=a=>a.kg*1000>=(g??250),able=ARMS.filter(a=>!boxBig&&lift(a)&&a.reach>=need&&a.day>=(now??0)),start=able[0]||null,up=able[1]||null,near=start&&!up?ARMS.filter(a=>a.price<start.price).at(-1)||null:null;
  const q=[...(f.box||'').matchAll(SR)][0],e=q?q[1].match(/\d[\d.]*/g).map(x=>x*C[one(q[2])]):[];
- return {now,later,g,need,L,W,boxBig,bx:e.length>2?e:[30,20,12],known:!!m,budget,start,up,near,tableHint:!!start&&ARMS.some(a=>a.price<start.price&&lift(a)&&a.reach<need),people:f.people||'',out:outer(f)};}
+ return {now,later,g,need,span,L,W,boxBig,bx:e.length>2?e:[30,20,12],known:!!m,budget,start,up,near,tableHint:!!start&&ARMS.some(a=>a.price<start.price&&lift(a)&&a.reach<span&&a.reach>=tall),people:f.people||'',out:outer(f)};}
 const kgs=k=>show(k<1?`${Math.round(k*1000)} g`:`${k.toFixed(1)} kg`,'weight'),cms=c=>show(`${c} cm`,'table');
 const VERD={fits:['Our recommendation: fits your budget','M5 13l5 5L19 7'],maybe:['Our recommendation: looks possible','M5 13l5 5L19 7'],over:['Our recommendation: possible, but over budget','M12 5v9M12 18.5v.5'],no:['Our recommendation: not with these arms','M6 6l12 12M18 6L6 18']};
 const main=p=>p.start;
 function checks(p){const a=p.start,x=a||ARMS.at(-1),q=[],l=(ok,t)=>q.push([ok,t]),tight=a&&p.g&&p.g/(a.kg*1000)>.6;
  l(p.g!=null&&x.kg*1000>=p.g,`<strong>Lifting:</strong> ${p.g==null?`no exact weight yet, so I assumed ${kgs(.25)}`:x.kg*1000<p.g?'your heaviest item is too much for these arms':tight?'it can lift your heaviest item, without much to spare':'it can lift your heaviest item'}`);
- l(p.known&&x.reach>=p.need,`<strong>Reach:</strong> ${x.reach<p.need?'your table is bigger than these arms can cover':p.known?/ area of a /.test(S.f.table)?'it can cover your marked area':'it can cover the whole table':'fine for a small table, which I assumed'}`);
+ l(p.known&&x.reach>=p.span,`<strong>Reach:</strong> ${x.reach<p.span?'your table is bigger than these arms can cover':p.known?/ area of a /.test(S.f.table)?'it can cover your marked area':'it can cover the whole table':'fine for a small table, which I assumed'}`);
  if(p.boxBig)l(false,'<strong>Box:</strong> it is too big for the area where the arm would work');
- l(p.now!=null&&x.day>=p.now,`<strong>Today:</strong> ${p.now==null?'no daily count yet':x.day>=p.now?`${p.now} a day should be comfortable`:`${p.now} a day is probably too many for one arm`}`);
- if(p.later>p.now)l(false,`<strong>Growth:</strong> ${p.later<=x.day?`${p.later} a day looks possible, but we'd time it first`:`${p.later} a day is probably too many for one arm`}`);
+ l(p.now!=null&&x.day>=p.now,`<strong>Today:</strong> ${p.now==null?'no daily count yet':x.day>=p.now?`${p.now} a day should be comfortable`:`${p.now} a day is more than one arm here can do, by our estimate`}`);
+ if(p.later>p.now)l(false,`<strong>Growth:</strong> ${p.later<=x.day?`${p.later} a day looks possible, but we'd time it first`:`${p.later} a day is more than one arm here can do, by our estimate`}`);
  l(false,'<strong>Grip:</strong> a suction gripper, to be tested on your items');
  l(/^no\b|nobody/i.test(p.people),`<strong>People nearby:</strong> ${/^no\b|nobody/i.test(p.people)?'nobody works close to it':'needs a safety check on site before it runs'}`);
  if(a)l(p.budget!=null&&a.price<=p.budget,`<strong>Budget:</strong> ${p.budget==null?`not set yet. The arm and gripper are ${usd(a.price)}`:a.price<=p.budget?`${usd(a.price)} for the arm and gripper fits within ${usd(p.budget)}`:`${usd(a.price)} is ${usd(a.price-p.budget)} over`}`);
@@ -411,7 +423,7 @@ function verdict1(p){const a=p.start,u=p.up,b=p.budget;
 const asks=p=>!p.start?[]:[p.up||p.near?'Why does one cost more?':'What does the price include?',p.later>p.now?`Can it really do ${p.later} a day?`:'What if I grow later?','Which would you pick?'];
 const pic=a=>`<img class="arm" src="${a.img}" alt="${a.n}, a white robot arm with grey joints" width="522" height="348">`;
 function optCard(a,p,i){const up=a===p.up,near=a===p.near,over=p.budget!=null?a.price-p.budget:0;
- const li=[p.budget!=null?[over<=0,over<=0?'Within your budget':`${usd(over)} over your budget`]:0,[p.g==null||a.kg*1000*.6>=p.g,`Lifts up to ${kgs(a.kg)}${p.g!=null&&a.kg*1000<p.g?', too little for your heaviest item':''}`],[a.reach>=p.need&&p.need/a.reach<=.9,a.reach>=p.need?`Reaches ${cms(a.reach)}${p.need/a.reach>.9?', only just enough for your table':''}`:`Reaches ${cms(a.reach)}, but your table needs ${cms(p.need)}`],up?[1,`For ${usd(a.price-p.start.price)} more: lifts ${times(p)}x as much, reaches ${cms(a.reach-p.start.reach)} further`]:0].filter(Boolean);
+ const li=[p.budget!=null?[over<=0,over<=0?'Within your budget':`${usd(over)} over your budget`]:0,[p.g==null||a.kg*1000*.6>=p.g,`Lifts up to ${kgs(a.kg)}${p.g!=null&&a.kg*1000<p.g?', too little for your heaviest item':''}`],[a.reach>=p.need&&p.need/a.reach<=.9,a.reach>=p.need?`Reaches ${cms(a.reach)}${p.need/a.reach>.9?p.need>p.span?', only just enough for your tall box':', only just enough for your table':''}`:`Reaches ${cms(a.reach)}, but your ${p.need>p.span?'tall box':'table'} needs ${cms(p.need)}`],up?[1,`For ${usd(a.price-p.start.price)} more: lifts ${times(p)}x as much, reaches ${cms(a.reach-p.start.reach)} further`]:0].filter(Boolean);
  return `<div class="opt ${a===p.start&&over<=0?'best':''}" style="--i:${i}">${pic(a)}<h3>${a.n}</h3><p class="tag">${near?'Cheaper, but only if the job changes':up?(over>0&&over<=p.budget*CFG.slightlyOverBudgetPercent/100?'A little pricier, room to grow':'Room to grow'):over>0?'Lowest cost that fits':'Enough for today'}</p><p class="price">About ${usd(a.price)}<small>arm and suction gripper, before tax and shipping. Checked Dec 31</small></p><ul>${li.map(([ok,x])=>`<li class="${ok?'':'no'}">${x}</li>`).join('')}</ul><a href="${a.url}" target="_blank" rel="noopener noreferrer">See photos at UFACTORY</a>${near?'<button class="alt" type="button" data-change>Change the job</button>':`<button class="${over>0?'alt':'go'}" type="button" data-pick="${ARMS.indexOf(a)}">See it work</button>`}</div>`;}
 function options(p,anim,lag){const o=p.near?[p.near,p.start]:[p.start,p.up].filter(Boolean);
  return `${o.length?`<div class="opts ${o.includes(ARMS[2])?'':'near'} ${anim?'in':''}" style="--d:${lag}s">${o.map((a,i)=>optCard(a,p,i)).join('')}</div>`:''}<div class="chips ${anim?'in':''}" style="--d:${lag+.3}s">${S.c.map((c,i)=>`<button type="button" style="--i:${i}" data-say="${esc(c)}">${esc(c)}</button>`).join('')}<button class="q" type="button" style="--i:4" data-change>Change something in my list</button></div>${o.length?`${terms()}<p class="tag">${PIC}</p>`:''}`;}
@@ -423,7 +435,7 @@ const poly=(q,f,x='')=>`<polygon points="${q.map(pt).join(' ')}" fill="${f}" str
 const fits=(p,a)=>{const lift=a.kg*1000>=(p.g??250),reach=a.reach>=p.need;return {lift,reach,ok:lift&&reach,care:p.need/a.reach>.9||(p.g??250)/(a.kg*1000)>.6};};
 const block=([x,y,z],w,d,h,c)=>{const X=x+w/2,Y=y+d/2,x0=x-w/2,y0=y-d/2,Z=z+h;return poly([[x0,y0,Z],[X,y0,Z],[X,Y,Z],[x0,Y,Z]],c[0])+poly([[x0,Y,z],[X,Y,z],[X,Y,Z],[x0,Y,Z]],c[1])+poly([[X,y0,z],[X,Y,z],[X,Y,Z],[X,y0,Z]],c[2]);};
 const can=([x,y,z],R,h)=>{const [u,v]=pj([x,y,z]),t=pj([x,y,z+h])[1],e=R*SP;return `<path d="M${u-R} ${t}V${v}A${R} ${e} 0 0 0 ${u+R} ${v}V${t}Z" fill="#5b6572" stroke="#101010" stroke-width=".35"/><ellipse cx="${u}" cy="${t}" rx="${R}" ry="${e}" fill="#8f9aa8" stroke="#101010" stroke-width=".35"/>`;};
-function scene(p,a,t,O={}){const {L,W}=p,[XL,XW]=p.out||[L,W],f=fits(p,a),k=Math.min(1,L/50,W/30),bl=Math.min(p.bx[0],L*.6),bg=(a.reach/26+.6)*1.9+1,bw=Math.min(p.bx[1],W*.62,Math.max(W-bg-1,W*.3)),bh=Math.min(Math.max(p.bx[2],5),25),bx=L/2-bl/2-L*.02,by=Math.max(W*.56,bg+bw/2);
+function scene(p,a,t,O={}){const {L,W}=p,[XL,XW]=p.out||[L,W],f=fits(p,a),k=Math.min(1,L/50,W/30),huge=p.boxBig,bl=Math.min(p.bx[0],L*(huge?1.1:.6)),bg=(a.reach/26+.6)*1.9+1,bw=huge?Math.min(p.bx[1],W*1.1):Math.min(p.bx[1],W*.62,Math.max(W-bg-1,W*.3)),bh=Math.min(Math.max(p.bx[2],5),huge?W*.9:25),bx=L/2-bl/2-L*.02,by=huge?W*.48:Math.max(W*.56,bg+bw/2);
  const u=Math.min(1,t),sh=4*k,bt=14*k;
  const A=[-L*.3,W*.38,0],B=[-L*.4,W*.84,0],s1=[bx-bl*.22,by,.5],s2=[bx+bl*.24,by,.5],up=Math.max(bh,bt)+bt+4,home=[L*.02,W*.35,up+4];
  const T=(q,h)=>[q[0],q[1],q[2]+h],U=q=>[q[0],q[1],up],P=[home,U(A),T(A,sh),U(A),U(s1),T(s1,sh),U(s1),U(B),T(B,bt),U(B),U(s2),T(s2,bt),U(s2),home],N=13;
@@ -450,7 +462,7 @@ function hero(){const el=$('hero');if(demo||S.m.length)return;const draw=t=>el.i
  if(calm()){draw(.62);return;}let t=.05,last=0;const f=n=>{if(S.m.length){demo=0;return;}if(last&&!still)t+=Math.min(50,n-last)/9500;last=n;if(t>1.12)t=0;if(!still||!el.firstChild)draw(Math.min(1,t));demo=requestAnimationFrame(f);};draw(t);demo=requestAnimationFrame(f);}
 const WAY=['Your job','Compare','Watch it work'];
 function way(){const k=S.step===3?3:S.step===2?2:S.res?1:0;$('way').innerHTML=WAY.map((x,i)=>`<li class="${i<k?'past':''}" ${i===k?'aria-current="step"':''}>${x}</li>`).join('');}
-const word=(p,a,t)=>{const f=fits(p,a),n=short(a);return !f.ok&&t>=1?(f.lift?`The ${n} can't reach across your table.`:`Your heaviest item is too much for the ${n}.`):t<1?`The ${n} is packing your box...`:!f.care?'It does your job with room to spare.':p.need/a.reach>.9?(p.out?'It does your job, but only just reaches across your marked area.':'It does your job, but only just reaches across your table.'):'It does your job, but your heaviest item is close to its limit.';};
+const word=(p,a,t)=>{const f=fits(p,a),n=short(a);return !f.ok&&t>=1?(f.lift?`The ${n} can't reach ${p.need>p.span?'over your tall box':'across your table'}.`:`Your heaviest item is too much for the ${n}.`):t<1?`The ${n} is packing your box...`:!f.care?'It does your job with room to spare.':p.need/a.reach>.9?(p.need>p.span?'It does your job, but only just reaches over your tall box.':p.out?'It does your job, but only just reaches across your marked area.':'It does your job, but only just reaches across your table.'):'It does your job, but your heaviest item is close to its limit.';};
 // The job as plain steps. Each covers a stretch of the 13 small moves in scene().
 const ST=[0,3,6,9,12,13];
 function acts(){const w=(S.f.weight||'').split(/,|\band\b|&/).map(x=>(x.match(/[a-z][a-z ]*(?=\s+\d)/i)||[''])[0].trim().toLowerCase()).filter(x=>x&&!/^(about|around|under|over|up to|less than|more than|light|heavy)$/.test(x)),[a,b]=w.length>1?w:['first item','second item'];return [`Pick up the ${a}`,'Place it in the box',`Pick up the ${b}`,'Place it beside the first one','Move back, ready for the next box'];}
